@@ -1,0 +1,1374 @@
+{
+  "research_as_of": "2026-11-24",
+  "enterprise_context_version": "CCG-synthetic-v1.0",
+  "scoring_methodology": {
+    "scale": {
+      "5": "Highly favorable",
+      "4": "Favorable",
+      "3": "Mixed or neutral",
+      "2": "Unfavorable",
+      "1": "Highly unfavorable",
+      "null": "Insufficient evidence"
+    },
+    "pillars": [
+      {
+        "pillar_id": "P1",
+        "pillar_name": "Market attractiveness",
+        "default_weight": 0.3,
+        "criteria": [
+          {
+            "criterion_id": "P1_C1",
+            "criterion_name": "Addressable mid-market customer base",
+            "sub_weight": 0.1,
+            "rule": "5: >6,000 medium enterprises + strong industrial base; 4: 3,000-6,000 medium enterprises; 3: 1,500-3,000; 2: 800-1,500; 1: <800 (micro-state scale)."
+          },
+          {
+            "criterion_id": "P1_C2",
+            "criterion_name": "Economic and relevant sector growth",
+            "sub_weight": 0.1,
+            "rule": "Based on EC Autumn 2026 Forecast average real GDP growth (2026F-2027F): 5: >=2.5%; 4: 2.0%-2.49%; 3: 1.5%-1.99%; 2: 0.5%-1.49%; 1: <0.5% or contraction."
+          },
+          {
+            "criterion_id": "P1_C3",
+            "criterion_name": "Demand for international business services",
+            "sub_weight": 0.1,
+            "rule": "Proxy via Exports of goods & services (% of GDP, Eurostat 2025) and SME export intensity: 5: >70% GDP; 4: 55%-70% GDP; 3: 40%-54.9% GDP; 2: 30%-39.9% GDP; 1: <30% GDP."
+          }
+        ]
+      },
+      {
+        "pillar_id": "P2",
+        "pillar_name": "Strategic fit",
+        "default_weight": 0.25,
+        "criteria": [
+          {
+            "criterion_id": "P2_C1",
+            "criterion_name": "Alignment with existing customer segments",
+            "sub_weight": 0.083333,
+            "rule": "Industry GVA share (Manufacturing 40% proxy) + ICT/Digital intensity (Tech/SaaS 35% proxy): 5: Industry GVA >22% + strong tech base; 4: >18% industry or >8% ICT + solid secondary; 3: 15%-18% industry; 2: <15.5% industry and weak digital adoption; 1: Minimal alignment."
+          },
+          {
+            "criterion_id": "P2_C2",
+            "criterion_name": "Geographic and organizational adjacency",
+            "sub_weight": 0.083333,
+            "rule": "5: Direct land border with Berlin/DACH + multiple existing CCG markets; 4: Direct land/short-sea corridor with 1-2 existing CCG markets; 3: EU Single Market member without direct border; 2: Peripheral EU market; 1: Non-EU distant market."
+          },
+          {
+            "criterion_id": "P2_C3",
+            "criterion_name": "Compatibility with CCG's service portfolio",
+            "sub_weight": 0.083333,
+            "rule": "Fit across Market Access (45%), Global Ops (35%), and Business Technology (20%): 5: High demand across all 3 divisions; 4: Strong fit for 2 divisions and moderate for 3rd; 3: Selective fit across 1-2 divisions; 2: Low BizTech and outbound readiness; 1: Misaligned."
+          }
+        ]
+      },
+      {
+        "pillar_id": "P3",
+        "pillar_name": "Ease of entry",
+        "default_weight": 0.15,
+        "criteria": [
+          {
+            "criterion_id": "P3_C1",
+            "criterion_name": "Regulatory and administrative barriers",
+            "sub_weight": 0.05,
+            "rule": "World Bank B-READY 2025 scores & EC fiscal/macro surveillance: 5: B-READY >75 across pillars + high stability; 4: B-READY 70-75 + predictable EU framework; 3: Mixed scores (65-70) or fiscal headwinds; 2: Active EU macro imbalance/EDP scrutiny or administrative friction; 1: Severe barriers."
+          },
+          {
+            "criterion_id": "P3_C2",
+            "criterion_name": "Competitive intensity",
+            "sub_weight": 0.05,
+            "rule": "Qualitative anchor on mid-market B2B consultancy crowding: 5: Underserved mid-market niche; 4: Moderate competition with room for cross-border specialist; 3: Established regional/local competitors; 2: Crowded market; 1: Hyper-saturated."
+          },
+          {
+            "criterion_id": "P3_C3",
+            "criterion_name": "Language and operational complexity",
+            "sub_weight": 0.05,
+            "rule": "EF English Proficiency Index (2025/2026) + Eurozone currency alignment: 5: EF EPI >=600 + Eurozone; 4: EF EPI 580-599 + Eurozone OR EF EPI >=600 non-Eurozone; 3: EF EPI 560-579 + non-Eurozone/localization needs; 2: EF EPI 530-559; 1: EF EPI <530."
+          }
+        ]
+      },
+      {
+        "pillar_id": "P4",
+        "pillar_name": "Resource efficiency",
+        "default_weight": 0.15,
+        "criteria": [
+          {
+            "criterion_id": "P4_C1",
+            "criterion_name": "Labor and operating costs",
+            "sub_weight": 0.05,
+            "rule": "Eurostat 2025 whole-economy hourly labour cost (EU avg EUR 34.9): 5: <EUR 15.0/hr; 4: EUR 15.0-21.5/hr; 3: EUR 21.6-28.0/hr; 2: EUR 28.1-35.0/hr; 1: >EUR 35.0/hr."
+          },
+          {
+            "criterion_id": "P4_C2",
+            "criterion_name": "Initial investment requirements",
+            "sub_weight": 0.05,
+            "rule": "Qualitative anchor for capital-efficient partner-led launch: 5: Minimal upfront capex via digital/partner onboarding; 4: Low setup via neighboring regional hub; 3: Moderate localization/legal setup; 2: High entity/working-capital requirement; 1: Heavy capex required."
+          },
+          {
+            "criterion_id": "P4_C3",
+            "criterion_name": "Ability to leverage existing organizational resources",
+            "sub_weight": 0.05,
+            "rule": "5: Direct delivery-team & partner reuse from neighboring CCG hubs; 4: Partial reuse of regional management and playbooks; 3: Shared EU methodology requiring local hiring; 2: Limited overlap with existing 15 hubs; 1: Standalone build."
+          }
+        ]
+      },
+      {
+        "pillar_id": "P5",
+        "pillar_name": "Partner potential",
+        "default_weight": 0.15,
+        "criteria": [
+          {
+            "criterion_id": "P5_C1",
+            "criterion_name": "Availability of relevant service partners",
+            "sub_weight": 0.05,
+            "rule": "Proxy via Enterprise Europe Network (EEN) active nodes & B2B/ICT services sector depth: 5: Dense national EEN + deep B2B/IT partner pool; 4: Active EEN nodes + solid capital/regional partner base; 3: Moderate pool concentrated in capital; 2: Thin partner pool; 1: Severe scarcity."
+          },
+          {
+            "criterion_id": "P5_C2",
+            "criterion_name": "Business ecosystem maturity",
+            "sub_weight": 0.05,
+            "rule": "European Innovation Scoreboard (EIS) 2026 performance group: 5: Innovation Leader; 4: Strong Innovator; 3: Moderate Innovator; 2: Emerging Innovator; 1: Lagging ecosystem."
+          },
+          {
+            "criterion_id": "P5_C3",
+            "criterion_name": "Potential for partnership-led entry",
+            "sub_weight": 0.05,
+            "rule": "Qualitative anchor on cross-border co-delivery viability: 5: High export drive + proven DACH/Nordic co-delivery culture; 4: Strong bilateral trade ties + clear partner value; 3: Viable with active governance; 2: Fragmented partner landscape; 1: Unviable."
+          }
+        ]
+      }
+    ]
+  },
+  "default_weights": {
+    "P1": 0.3,
+    "P2": 0.25,
+    "P3": 0.15,
+    "P4": 0.15,
+    "P5": 0.15
+  },
+  "sources": [
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_OVERVIEW",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Autumn 2026 Economic Forecast shows continued growth amid higher inflation",
+      "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/economic-forecasts/autumn-2026-economic-forecast-shows-continued-growth-amid-higher-inflation_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_PT",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Economic forecast for Portugal (Autumn 2026)",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/portugal/economic-forecast-portugal_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_CZ",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Economic forecast for Czechia (Autumn 2026)",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/czechia/economic-forecast-czechia_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_EE",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Economic forecast for Estonia (Autumn 2026)",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/estonia/economic-forecast-estonia_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_RO",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Economic forecast for Romania (Autumn 2026)",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/romania/economic-forecast-romania_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_AUTUMN_2026_EL",
+      "organization": "European Commission (DG ECFIN)",
+      "title": "Economic forecast for Greece (Autumn 2026)",
+      "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/greece/economic-forecast-greece_en",
+      "publication_year": 2026,
+      "reference_period": "2026-2028"
+    },
+    {
+      "source_id": "SRC_EC_SEMESTER_2027_AUTUMN",
+      "organization": "European Commission",
+      "title": "Commission sets out key EU policy priorities for 2027 in its European Semester Autumn Package",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/de/ip_26_2553",
+      "publication_year": 2026,
+      "reference_period": "2026-2027"
+    },
+    {
+      "source_id": "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+      "organization": "Eurostat",
+      "title": "Hourly labour costs - Statistics Explained (lc_lci_lev)",
+      "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Hourly_labour_costs&stable=0",
+      "publication_year": 2026,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EUROSTAT_LABOUR_Q2_2026",
+      "organization": "Eurostat",
+      "title": "Annual increase in labour costs at 3.1% in euro area (Q2 2026)",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/3-16092026-bp",
+      "publication_year": 2026,
+      "reference_period": "Q2 2026"
+    },
+    {
+      "source_id": "SRC_EUROSTAT_GVA_2025",
+      "organization": "Eurostat / Hungarian Central Statistical Office (KSH)",
+      "title": "Distribution of gross value added by industries, 2025 (Eurostat National Accounts)",
+      "url": "https://www.ksh.hu/stadat_files/gdp/en/gdp0081.html",
+      "publication_year": 2026,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EUROSTAT_EXPORTS_2025",
+      "organization": "Eurostat / Trading Economics",
+      "title": "Exports of goods and services in % of GDP (Eurostat National Accounts)",
+      "url": "https://tradingeconomics.com/czech-republic/exports-of-goods-services-in-percent-of-gdp-eurostat-data.html",
+      "publication_year": 2026,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EC_SME_REPORT_2026",
+      "organization": "European Commission (JRC & DG GROW)",
+      "title": "Annual Report on European SMEs 2025/2026",
+      "url": "https://www.ggb.gr/sites/default/files/basic-page-files/Annual%20Report%20on%20European%20SMEs%202025-2026.pdf",
+      "publication_year": 2026,
+      "reference_period": "2025-2026"
+    },
+    {
+      "source_id": "SRC_EC_DIGITAL_DECADE_2026",
+      "organization": "European Commission",
+      "title": "State of the Digital Decade 2026: Country reports",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/digital-decade-2026-country-reports",
+      "publication_year": 2026,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EUROSTAT_DIGITAL_2026",
+      "organization": "Eurostat",
+      "title": "Digitalisation in Europe – 2026 edition",
+      "url": "https://ec.europa.eu/eurostat/web/interactive-publications/digitalisation-2026",
+      "publication_year": 2026,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EC_EIS_2026",
+      "organization": "European Commission (DG RTD)",
+      "title": "European Innovation Scoreboard 2026",
+      "url": "https://research-and-innovation.ec.europa.eu/statistics/performance-indicators/european-innovation-scoreboard_en",
+      "publication_year": 2026,
+      "reference_period": "2026"
+    },
+    {
+      "source_id": "SRC_WB_BREADY_2025",
+      "organization": "World Bank Group",
+      "title": "Business Ready (B-READY) 2025 Report",
+      "url": "https://documents1.worldbank.org/curated/en/099122925140531373/pdf/P178471-62c5108c-22a1-4d37-8fc0-2ee5ec06ab9f.pdf",
+      "publication_year": 2025,
+      "reference_period": "2025"
+    },
+    {
+      "source_id": "SRC_EF_EPI_2026",
+      "organization": "EF Education First",
+      "title": "EF English Proficiency Index 2026 (with 2025 historical series)",
+      "url": "https://www.ef.com/wwen/epi/",
+      "publication_year": 2026,
+      "reference_period": "2025-2026"
+    },
+    {
+      "source_id": "SRC_EC_EEN_2026",
+      "organization": "European Commission (EISMEA)",
+      "title": "Enterprise Europe Network — Local Contact Points & Impact Overview",
+      "url": "https://een.ec.europa.eu/local-contact-points",
+      "publication_year": 2026,
+      "reference_period": "2026"
+    },
+    {
+      "source_id": "SRC_OECD_ESTONIA_2026",
+      "organization": "OECD Ecoscope",
+      "title": "Next Phase of Estonia's Digital Transformation: Making the Most of Artificial Intelligence",
+      "url": "https://oecdecoscope.blog/2026/07/03/next-phase-of-estonias-digital-transformation-making-the-most-of-artificial-intelligence/",
+      "publication_year": 2026,
+      "reference_period": "2026"
+    }
+  ],
+  "markets": [
+    {
+      "country_code": "CZ",
+      "country_name": "Czechia",
+      "weighted_total_score": 4.07,
+      "market_summary": "Top-ranked expansion candidate combining the cohort's strongest manufacturing intensity (25.6% GVA), high export openness (66.8% of GDP), direct land adjacency to Berlin/Germany, Austria, and Poland, and competitive labor costs (~EUR 20/hr), constrained primarily by a tight labor market (3.1% unemployment) and moderate English fluency outside Prague.",
+      "criteria": [
+        {
+          "criterion_id": "P1_C1",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Substantial industrial mid-market base in Central Europe with high SME employment growth, though exact 50-1,000 employee counts split across Eurostat size bands.",
+          "evidence": "Czechia has a dense manufacturing and supplier base (25.6% of GVA in industry; high motor-vehicle employment specialization in Střední Čechy at 10.2% and Severovýchod at 7.5%).",
+          "source_ids": [
+            "SRC_EUROSTAT_GVA_2025",
+            "SRC_EC_SME_REPORT_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P1_C2",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Average real GDP growth of 2.15% across 2026F-2027F falls squarely in the 2.0%-2.49% favorable band, outpacing the EU average (1.4%).",
+          "evidence": "EC Autumn 2026 Forecast projects Czech real GDP growth of 1.8% in 2026, accelerating to 2.5% in 2027 and 2.1% in 2028.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_CZ",
+            "SRC_EC_AUTUMN_2026_OVERVIEW"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P1_C3",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Exports equal 66.8% of GDP (within the 55%-70% favorable band), signaling strong mid-market cross-border trade integration.",
+          "evidence": "Eurostat National Accounts data shows Czech exports of goods and services at 66.8% of GDP in Dec 2025, supported by external industrial demand.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EC_AUTUMN_2026_CZ"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C1",
+          "pillar_id": "P2",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Highest industrial GVA share (25.6%) in the cohort paired with near-EU-average digital adoption (61.0% combined Digital Decade indicator).",
+          "evidence": "Industry (NACE B-E) accounts for 25.6% of Czech GVA in 2025 vs. 19.2% EU average; 61.0% of enterprises use AI, sophisticated cloud, or data analytics.",
+          "source_ids": [
+            "SRC_EUROSTAT_GVA_2025",
+            "SRC_EC_DIGITAL_DECADE_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C2",
+          "pillar_id": "P2",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Shares direct land borders with CCG's Berlin headquarters (Germany) as well as existing operations in Austria and Poland.",
+          "evidence": "Prague is ~350 km from Berlin with deep DACH/Polish industrial supply-chain integration across CCG's existing 15-market footprint.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_CZ"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P2_C3",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Strong immediate demand for Market Access (45%) and Global Operations (35%) among export-oriented manufacturers, with steady Business Technology (20%) upsell potential.",
+          "evidence": "High export openness (66.8% GDP) and moderate digital intensity (61.0% combined indicator vs. 63.2% EU average) align with CCG's three divisions.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EC_DIGITAL_DECADE_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P3_C1",
+          "pillar_id": "P3",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Strong B-READY 2025 scores in Business Entry (87.31), Public Services (72.30), and Business Insolvency (81.39), with predictable EU Single Market rules.",
+          "evidence": "World Bank B-READY 2025 ranks Czechia well above global medians on Business Entry (87.31), Utility Services (80.60), and Financial Services (78.50).",
+          "source_ids": [
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P3_C2",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "low",
+          "rationale": "Established regional consulting presence in Prague, though mid-market cross-border DACH-Nordic specialists remain differentiated.",
+          "evidence": "Qualitative assessment based on Prague's role as an established CEE regional hub with active international chambers and EEN nodes.",
+          "source_ids": [
+            "SRC_EC_EEN_2026"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C3",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "EF EPI score of 569 (Rank #24) and non-Eurozone currency (CZK) require Czech-language localization outside Prague/Brno tech hubs.",
+          "evidence": "EF EPI 2026 places Czechia at 569 (24th globally, behind Portugal, Greece, and Romania); currency remains Czech koruna.",
+          "source_ids": [
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C1",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Hourly labor costs (~EUR 20-21/hr in 2025) offer an ~40% discount to the EU average (EUR 34.9/hr), though wage growth (+5.6% YoY in Q2 2026) is brisk.",
+          "evidence": "Eurostat data indicates Czech hourly labor costs around EUR 20/hr in 2025 vs. EUR 34.9 EU average, with Q2 2026 hourly labor cost growth at +5.6%.",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EUROSTAT_LABOUR_Q2_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C2",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Partner-led entry managed from Berlin/Vienna avoids immediate local entity capex while leveraging high B-READY business entry efficiency (87.31).",
+          "evidence": "Direct rail/road proximity to Berlin and B-READY Business Entry score of 87.31 enable low-capex commercial piloting.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P4_C3",
+          "pillar_id": "P4",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Maximum organizational leverage: Berlin HQ, Austrian, and Polish teams can co-deliver immediately without building a standalone back office.",
+          "evidence": "CCG already operates in Germany, Austria, and Poland—all bordering Czechia—allowing immediate reuse of DACH/CEE delivery resources.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_CZ"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P5_C1",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Active Enterprise Europe Network presence in Czechia and dense German-Czech chamber/IT ecosystem provide strong partner sourcing.",
+          "evidence": "Czechia hosts established EEN regional contact points and deep bilateral DACH industrial/IT service partner networks.",
+          "source_ids": [
+            "SRC_EC_EEN_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P5_C2",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Classified as a Moderate Innovator in the European Innovation Scoreboard 2026 (below EU average, with a -2.5 percentage-point dip vs. 2025).",
+          "evidence": "EC European Innovation Scoreboard 2026 categorizes Czechia in the Moderate Innovators group.",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P5_C3",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "High bilateral trade integration with Germany/Austria creates natural mutual incentives for Czech IT and advisory partners to co-deliver with CCG.",
+          "evidence": "Strong Czech export reliance on DACH trading partners supports channel alliances where local firms handle Czech compliance and CCG leads cross-border expansion.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_CZ",
+            "SRC_EC_EEN_2026"
+          ],
+          "evidence_type": "qualitative"
+        }
+      ],
+      "key_opportunities": [
+        "Serving Czech mid-market manufacturing suppliers (50-1,000 employees) seeking direct Market Access and Global Operations across DACH and the Nordics.",
+        "Immediate delivery leverage from CCG's Berlin HQ and neighboring Austrian/Polish teams."
+      ],
+      "key_risks": [
+        "Tightest labor market in the EU (3.1% unemployment in 2026) driving +5.6% YoY wage inflation and recruitment bottlenecks.",
+        "Moderate English proficiency outside Prague (EF EPI 569) requiring Czech-speaking partner capacity."
+      ],
+      "recommended_entry_hypothesis": "Partner-led entry coordinated from Berlin HQ with Prague/Brno industrial and IT advisory partners",
+      "entry_rationale": "Captures Czechia's #1 strategic and geographic fit with minimal upfront fixed cost, insulating CCG from local labor tightness while validating mid-market pipeline before any direct entity hiring.",
+      "missing_information": [
+        "Exact Eurostat count of Czech enterprises with 50-249 and 250-999 employees in NACE C (Manufacturing) and J (ICT).",
+        "Competitive fee benchmarks for mid-market internationalization consultancies in Prague."
+      ],
+      "suggested_next_steps": [
+        "Engage Enterprise Europe Network (EEN) Czechia and the German-Czech Chamber of Industry and Commerce to shortlist 5-8 B2B advisory/IT partners.",
+        "Run a 90-day joint outbound pilot targeting 30 Czech mid-market manufacturers exporting to DACH/Nordics."
+      ]
+    },
+    {
+      "country_code": "PT",
+      "country_name": "Portugal",
+      "weighted_total_score": 3.82,
+      "market_summary": "Second-ranked candidate combining resilient GDP growth (2.3% in 2026), top-tier English proficiency (EF EPI 605, Rank #7), Eurozone simplicity, low labor costs (EUR 19.4/hr), and direct operational adjacency to CCG's existing Spanish business, tempered by a smaller manufacturing share (15.9% GVA).",
+      "criteria": [
+        {
+          "criterion_id": "P1_C1",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Solid mid-market enterprise base (~10.5M population) with strong SME employment growth in 2025-2026.",
+          "evidence": "EC Annual Report on European SMEs 2025/2026 identifies Portugal among top EU performers for SME employment growth (2.8%-4.2% band in 2025).",
+          "source_ids": [
+            "SRC_EC_SME_REPORT_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P1_C2",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Average real GDP growth of 2.10% across 2026F-2027F (2.3% in 2026, 1.9% in 2027) leads the five candidates in 2026.",
+          "evidence": "EC Autumn 2026 Forecast projects Portugal's real GDP growth at 2.3% in 2026, 1.9% in 2027, and 2.1% in 2028.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P1_C3",
+          "pillar_id": "P1",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Exports of goods and services stand at 43.4% of GDP (within the 40%-54.9% mixed/neutral band), supported by growing services and data-center investment.",
+          "evidence": "Eurostat National Accounts data shows Portugal's exports at 43.4% of GDP in Dec 2025.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C1",
+          "pillar_id": "P2",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Balanced alignment: Industry is 15.9% of GVA (below EU average of 19.2%), while trade/ICT/services (28.3%) and consumer goods/retail are stronger.",
+          "evidence": "Eurostat 2025 GVA breakdown shows Portugal at 15.9% industry, 28.3% trade/transport/tourism/ICT, and 27.0% financial/business services.",
+          "source_ids": [
+            "SRC_EUROSTAT_GVA_2025"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C2",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Direct land border and integrated Iberian supply-chain corridor with CCG's existing operations in Spain.",
+          "evidence": "Portugal shares its sole land border with Spain, an existing CCG market, allowing Iberian cross-border coordination.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P2_C3",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Strong fit for Market Access (helping Portuguese tech/consumer mid-market scale into DACH/Nordics/UK) and Global Ops, with moderate BizTech readiness (58.5% combined digital indicator).",
+          "evidence": "Digital Decade 2026 data shows 58.5% combined digital adoption and 11.5% enterprise AI adoption in Portugal, alongside rising data-center investment.",
+          "source_ids": [
+            "SRC_EC_DIGITAL_DECADE_2026",
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P3_C1",
+          "pillar_id": "P3",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Compliant 2027 Draft Budgetary Plan, downward public debt trajectory, and strong B-READY 2025 scores in Business Entry (82.44) and Utility Services (88.13).",
+          "evidence": "EC 2027 Semester Autumn Package assesses Portugal's DBP as compliant; World Bank B-READY 2025 scores Public Services at 72.11 and Business Entry at 82.44.",
+          "source_ids": [
+            "SRC_EC_SEMESTER_2027_AUTUMN",
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P3_C2",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "low",
+          "rationale": "Lisbon and Porto have attracted numerous international tech/shared-service centers, creating moderate competition for bilingual B2B talent and clients.",
+          "evidence": "Qualitative inference from strong FDI inflows into Portuguese tech/data-center hubs noted in EC Autumn 2026 Forecast.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C3",
+          "pillar_id": "P3",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Highest English proficiency in the cohort (EF EPI 605, Rank #7 globally—Very High proficiency) combined with full Eurozone membership.",
+          "evidence": "EF EPI 2026 ranks Portugal 7th globally with a score of 605; Portugal uses the Euro.",
+          "source_ids": [
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C1",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Hourly labor cost of EUR 19.4/hr in 2025 is 44% below the EU average (EUR 34.9/hr) and roughly half the Eurozone average (EUR 38.2/hr).",
+          "evidence": "Eurostat 2025 labor cost data reports Portugal at EUR 19.4/hr (with 19.4% non-wage share and +5.4% YoY growth in Q2 2026).",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EUROSTAT_LABOUR_Q2_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C2",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Low upfront investment required when launched as a partner-led extension of CCG's existing Spain organization.",
+          "evidence": "B-READY Business Entry score of 82.44 and Eurozone alignment minimize legal/financial setup costs.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P4_C3",
+          "pillar_id": "P4",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Direct reuse of CCG's existing Spain management, Iberian playbooks, and DACH/UK/Nordic destination delivery hubs.",
+          "evidence": "CCG already operates in Spain and 14 other Western/Northern European markets that serve as primary export destinations for Portuguese mid-market firms.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_PT"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P5_C1",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Active Enterprise Europe Network nodes and vibrant Lisbon/Porto tech and B2B services ecosystem provide vetted partner candidates.",
+          "evidence": "Portugal maintains active EEN contact points and a growing tech/business-services sector (27.0% GVA in financial/business services).",
+          "source_ids": [
+            "SRC_EC_EEN_2026",
+            "SRC_EUROSTAT_GVA_2025"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P5_C2",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Classified as a Moderate Innovator on the European Innovation Scoreboard 2026 (9th-15th EU tier, below Strong Innovator threshold).",
+          "evidence": "EC European Innovation Scoreboard 2026 places Portugal in the Moderate Innovators category.",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P5_C3",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "High English fluency and strong outward orientation of Portuguese SaaS/consumer firms toward UK, Germany, France, and Spain create strong partner alignment.",
+          "evidence": "Combination of EF EPI Rank #7 and CCG presence in Portugal's core export destinations (ES, FR, DE, UK) enables clear co-selling incentives.",
+          "source_ids": [
+            "SRC_EF_EPI_2026",
+            "SRC_EC_EEN_2026"
+          ],
+          "evidence_type": "qualitative"
+        }
+      ],
+      "key_opportunities": [
+        "Helping Portuguese mid-market SaaS, consumer-goods, and specialized manufacturing firms expand into Germany, UK, France, and the Nordics.",
+        "Seamless operational launch via CCG's existing Spanish team with minimal capex and high English fluency."
+      ],
+      "key_risks": [
+        "Smaller industrial/manufacturing base (15.9% GVA) compared to Czechia or Romania.",
+        "RRF investment wind-down in 2027 moderating GDP growth from 2.3% to 1.9%."
+      ],
+      "recommended_entry_hypothesis": "Partner-led entry managed as an Iberian hub extension from CCG Spain",
+      "entry_rationale": "Leverages existing Spanish leadership, Eurozone simplicity, and top-decile English proficiency (EF EPI 605) to validate commercial demand in Lisbon/Porto with near-zero fixed overhead.",
+      "missing_information": [
+        "Exact Eurostat count of Portuguese enterprises with 50-249 and 250-999 employees.",
+        "Partner commission expectations among Lisbon/Porto B2B digital and advisory consultancies."
+      ],
+      "suggested_next_steps": [
+        "Task CCG Spain leadership with interviewing 5 EEN Portugal and AICEP-linked B2B partners in Lisbon and Porto.",
+        "Pilot a co-branded DACH/Nordic Market Access offering for 20 Portuguese mid-market tech and consumer-goods exporters."
+      ]
+    },
+    {
+      "country_code": "EE",
+      "country_name": "Estonia",
+      "weighted_total_score": 3.48,
+      "market_summary": "Third-ranked candidate offering the cohort's highest digital maturity (EIS 2026 Strong Innovator; B-READY 2025 Public Services 76.11 and Operational Efficiency 76.03; ICT >9% of value added) and Nordic adjacency, but constrained by a very small domestic mid-market enterprise pool.",
+      "criteria": [
+        {
+          "criterion_id": "P1_C1",
+          "pillar_id": "P1",
+          "score": 1,
+          "confidence": "medium",
+          "rationale": "Very small domestic market (~1.37M population) strictly limits the absolute number of 50-1,000 employee enterprises.",
+          "evidence": "Estonia's small population and SME-dominated structure yield a small absolute count of medium/large enterprises compared to Czechia, Romania, or Portugal.",
+          "source_ids": [
+            "SRC_EC_SME_REPORT_2026",
+            "SRC_EC_AUTUMN_2026_EE"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P1_C2",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Average real GDP growth of 2.15% across 2026F-2027F (2.2% in 2026, 2.1% in 2027) reflects steady recovery.",
+          "evidence": "EC Autumn 2026 Forecast projects Estonian real GDP growth of 2.2% in 2026, 2.1% in 2027, and 2.3% in 2028.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EE"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P1_C3",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Exports equal 78.2% of GDP (highest in the cohort) and SMEs generate 78.3% of goods exports, proving intense international orientation despite small scale.",
+          "evidence": "Eurostat data shows Estonian exports at 78.2% of GDP in Dec 2025; Eurostat enterprise trade data shows SMEs generate 78.3% of goods exports.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EC_SME_REPORT_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C1",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Exceptional alignment with CCG's Technology & SaaS segment (ICT >9% of value added), balanced by a moderate industrial GVA share (16.5%).",
+          "evidence": "OECD 2026 reports ICT accounts for over 9% of Estonian value added; Eurostat 2025 GVA shows 16.5% industry and 27.4% trade/ICT/services.",
+          "source_ids": [
+            "SRC_OECD_ESTONIA_2026",
+            "SRC_EUROSTAT_GVA_2025"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C2",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Direct short-sea and economic corridor adjacency to CCG's existing Finland and Sweden operations, plus growing exports to Germany and Poland.",
+          "evidence": "EC Autumn 2026 Forecast highlights Estonia's close integration with Finland, Scandinavia, Germany, and Poland—all existing CCG markets.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EE"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P2_C3",
+          "pillar_id": "P2",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Strong fit for Market Access (helping Estonian SaaS/tech firms scale into DACH/UK), but Estonian firms already possess advanced domestic digital infrastructure, reducing basic BizTech demand.",
+          "evidence": "Estonia's high domestic digital maturity (OECD 2026; B-READY Public Services 76.11) shifts CCG value primarily toward cross-border Market Access.",
+          "source_ids": [
+            "SRC_OECD_ESTONIA_2026",
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C1",
+          "pillar_id": "P3",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Best-in-cohort regulatory and e-government efficiency: B-READY 2025 scores exceed 75 across all three pillars and 100/100 in digital interoperability.",
+          "evidence": "World Bank B-READY 2025 scores Estonia at 75.58 (Regulatory Framework), 76.11 (Public Services, #4 globally), and 76.03 (Operational Efficiency, #3 globally); 2027 DBP assessed compliant.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025",
+            "SRC_EC_SEMESTER_2027_AUTUMN"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P3_C2",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "low",
+          "rationale": "Small domestic B2B market limits multi-vendor competition, though Nordic consultancies actively serve Tallinn.",
+          "evidence": "Qualitative assessment reflecting tight Nordic-Baltic integration and limited standalone mid-market TAM.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EE"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C3",
+          "pillar_id": "P3",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Eurozone member with High English proficiency (EF EPI 2025 score 561; Tallinn 582) and fully digital English-accessible corporate administration.",
+          "evidence": "EF EPI 2025 places Estonia in the High Proficiency band (561 nationally, 582 in Tallinn); Estonia is a Eurozone member.",
+          "source_ids": [
+            "SRC_EF_EPI_2026",
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C1",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Hourly labor cost of EUR 21.1/hr in 2025 is ~40% below the EU average (EUR 34.9/hr), though wage inflation (+6.5% YoY in Q2 2026) is elevated.",
+          "evidence": "Eurostat/Stafka 2025 data shows Estonia at EUR 21.1/hr; Eurostat Q2 2026 release reports +6.5% YoY hourly labor cost growth.",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EUROSTAT_LABOUR_Q2_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C2",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Digital e-Residency/e-government and partner-led delivery from Finland/Sweden require minimal upfront capital.",
+          "evidence": "B-READY 2025 Operational Efficiency (76.03) and proximity to CCG's Helsinki hub enable zero-office virtual expansion.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P4_C3",
+          "pillar_id": "P4",
+          "score": 2,
+          "confidence": "medium",
+          "rationale": "While CCG's Finland/Sweden teams can cover Tallinn, Estonia's small scale limits bidirectional resource leverage across CCG's broader 180-person organization.",
+          "evidence": "Small domestic TAM means Estonia functions primarily as a niche feeder market rather than a scalable regional delivery hub.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EE"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P5_C1",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Active EEN Estonia network and concentrated Tallinn ICT cluster, though total partner count is bounded by country size.",
+          "evidence": "Estonia participates in EEN and maintains a dense ICT startup/scale-up ecosystem (>9% of value added).",
+          "source_ids": [
+            "SRC_EC_EEN_2026",
+            "SRC_OECD_ESTONIA_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P5_C2",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Only candidate in the cohort ranked as a Strong Innovator (>100% of EU average) on the European Innovation Scoreboard 2026, with +19.8 pp gain since 2019.",
+          "evidence": "EC European Innovation Scoreboard 2026 classifies Estonia as a Strong Innovator with the EU's largest cumulative gain since 2019 (+19.8 percentage points).",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P5_C3",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Estonian tech and industrial scale-ups depend heavily on exports (78.2% of GDP) and actively seek DACH/UK commercial partners.",
+          "evidence": "High export dependence and growing trade flows toward Germany and Poland create strong alignment for partner-led Market Access.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EE",
+            "SRC_EUROSTAT_EXPORTS_2025"
+          ],
+          "evidence_type": "qualitative"
+        }
+      ],
+      "key_opportunities": [
+        "Acting as the DACH/UK/Benelux Market Access partner for export-driven Estonian SaaS and industrial-tech scale-ups.",
+        "Frictionless digital onboarding and virtual coverage from CCG's existing Helsinki and Stockholm hubs."
+      ],
+      "key_risks": [
+        "Very small domestic addressable market (~1.37M population) caps standalone revenue potential.",
+        "Shrinking labor force and +6.5% YoY hourly labor cost growth (Q2 2026) make local hiring expensive relative to TAM."
+      ],
+      "recommended_entry_hypothesis": "Partner-led virtual entry operated as a Nordic-Baltic extension from CCG Finland/Sweden",
+      "entry_rationale": "Captures high-margin Market Access engagements with Estonian tech exporters without committing local headcount or entity overhead in a small-TAM market.",
+      "missing_information": [
+        "Exact count of Estonian enterprises with 50-1,000 employees (particularly in NACE J ICT and C Manufacturing).",
+        "EF EPI 2026 country-level update for Estonia (2025 edition score of 561 used as latest verified value)."
+      ],
+      "suggested_next_steps": [
+        "Have CCG Finland leadership connect with EEN Estonia and Tallinn ICT cluster associations to identify 3-5 co-selling partners.",
+        "Bundle Estonia into CCG's Nordic commercial coverage plan rather than treating it as a standalone country budget."
+      ]
+    },
+    {
+      "country_code": "RO",
+      "country_name": "Romania",
+      "weighted_total_score": 3.35,
+      "market_summary": "Fourth-ranked candidate offering the cohort's lowest labor cost (EUR 13.6/hr) and strong automotive/ICT clusters, but held back by a 2026 GDP contraction (-0.3%), ~10% inflation, 6.0% fiscal deficit, EU macroeconomic imbalance scrutiny, and low enterprise digital adoption.",
+      "criteria": [
+        {
+          "criterion_id": "P1_C1",
+          "pillar_id": "P1",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Largest population in the cohort (~19M) with substantial manufacturing and ICT enterprise clusters in București-Ilfov and Vest regions.",
+          "evidence": "Eurostat regional SBS highlights strong automotive specialization in Vest (11.2% employment) and ICT specialization in București-Ilfov (10.5%).",
+          "source_ids": [
+            "SRC_EC_SME_REPORT_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P1_C2",
+          "pillar_id": "P1",
+          "score": 2,
+          "confidence": "high",
+          "rationale": "Average real GDP growth of 0.75% across 2026F-2027F (-0.3% contraction in 2026 followed by 1.8% rebound in 2027) reflects acute near-term macro headwinds.",
+          "evidence": "EC Autumn 2026 Forecast projects Romania's real GDP to contract by -0.3% in 2026 amid fiscal consolidation and ~10% inflation before recovering to 1.8% in 2027.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_RO"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P1_C3",
+          "pillar_id": "P1",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Exports equal 35.2% of GDP (lowest in the cohort), reflecting a larger domestic consumption share despite export-oriented automotive and IT hubs.",
+          "evidence": "Eurostat National Accounts data shows Romania's exports of goods and services at 35.2% of GDP in Dec 2025.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C1",
+          "pillar_id": "P2",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Strong industrial base (18.6% of GVA) and large ICT talent pool (28% women in ICT—highest in EU), though domestic SME digital intensity lags (44%).",
+          "evidence": "Eurostat 2025 GVA shows 18.6% industry and 30.4% trade/ICT/services; Eurostat Digitalisation 2026 notes 44% basic digital intensity among SMEs.",
+          "source_ids": [
+            "SRC_EUROSTAT_GVA_2025",
+            "SRC_EUROSTAT_DIGITAL_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C2",
+          "pillar_id": "P2",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "EU Single Market member with strong DACH industrial supply-chain links, though lacking a direct border with CCG's existing 15 markets.",
+          "evidence": "Romania does not border any of CCG's 15 existing markets, requiring dedicated regional travel or local partner anchoring.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_RO"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P2_C3",
+          "pillar_id": "P2",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Strong fit for Global Operations nearshoring and selective Market Access, but very low domestic enterprise AI/cloud uptake (5.2% AI, 22.1% cloud) limits immediate BizTech sales.",
+          "evidence": "Digital Decade 2026 data places Romania 27th in EU enterprise AI adoption (5.2%) and 25th in sophisticated cloud (22.1%).",
+          "source_ids": [
+            "SRC_EC_DIGITAL_DECADE_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P3_C1",
+          "pillar_id": "P3",
+          "score": 2,
+          "confidence": "high",
+          "rationale": "While B-READY 2025 Business Entry (86.31) and Financial Services (81.22) are strong, Romania faces an EU Excessive Deficit Procedure (6.0% deficit) and a 2027 Macroeconomic Imbalance Procedure in-depth review.",
+          "evidence": "EC 2027 Semester Autumn Package maintains Romania's EDP (in abeyance) and calls for an in-depth review of excessive macroeconomic imbalances in H1 2027.",
+          "source_ids": [
+            "SRC_EC_SEMESTER_2027_AUTUMN",
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P3_C2",
+          "pillar_id": "P3",
+          "score": 4,
+          "confidence": "low",
+          "rationale": "Outside Bucharest IT outsourcing, mid-market cross-border expansion advisory remains relatively underserved.",
+          "evidence": "Qualitative inference from Romania's lower SME internationalization and emerging-innovator ecosystem status.",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C3",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Strong English proficiency (EF EPI 593, Rank #12 globally; Bucharest 608), offset by non-Eurozone currency (RON) and local tax/fiscal volatility.",
+          "evidence": "EF EPI 2026 ranks Romania 12th globally (score 593); Romania operates outside the Eurozone.",
+          "source_ids": [
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C1",
+          "pillar_id": "P4",
+          "score": 5,
+          "confidence": "high",
+          "rationale": "Lowest hourly labor cost in the cohort at EUR 13.6/hr (61% below EU average) with the EU's lowest non-wage cost share (4.8%) and moderated +1.8% YoY growth in Q2 2026.",
+          "evidence": "Eurostat 2025 data reports Romania at EUR 13.6/hr (4.8% non-wage share); Q2 2026 hourly labor cost growth slowed to +1.8% YoY.",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EUROSTAT_LABOUR_Q2_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C2",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Partner-led delivery model avoids fixed local entity exposure during Romania's 2026 fiscal consolidation period.",
+          "evidence": "B-READY 2025 Business Entry score of 86.31 and low local partner rates enable low-cost contracting.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P4_C3",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Strong potential to use Romanian IT/ops partners to support CCG's existing 15 European markets at competitive cost.",
+          "evidence": "Established Romanian ICT export sector can augment CCG's Global Operations and Business Technology delivery across DACH/Nordics.",
+          "source_ids": [
+            "SRC_EUROSTAT_DIGITAL_2026"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P5_C1",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Active Enterprise Europe Network nodes and deep pool of English-speaking IT and engineering service providers in Bucharest, Cluj, and Timișoara.",
+          "evidence": "Romania maintains active EEN contact points and high urban English proficiency (Bucharest EF EPI 608).",
+          "source_ids": [
+            "SRC_EC_EEN_2026",
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P5_C2",
+          "pillar_id": "P5",
+          "score": 2,
+          "confidence": "high",
+          "rationale": "Classified as an Emerging Innovator (<70% of EU average) on the European Innovation Scoreboard 2026.",
+          "evidence": "EC European Innovation Scoreboard 2026 places Romania in the Emerging Innovators tier.",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P5_C3",
+          "pillar_id": "P5",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "High mutual incentive for Romanian IT/ops firms to partner with a Berlin-headquartered firm that brings DACH/Nordic mid-market client access.",
+          "evidence": "Cost arbitrage (EUR 13.6/hr) combined with high English proficiency creates strong co-delivery economics.",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "qualitative"
+        }
+      ],
+      "key_opportunities": [
+        "Leveraging Romanian IT and operations partners (EUR 13.6/hr) as a cost-efficient delivery extension for CCG's existing 15 markets.",
+        "Targeted Market Access for Romanian automotive and software mid-market firms seeking DACH/Western European customers."
+      ],
+      "key_risks": [
+        "2026 economic contraction (-0.3% GDP), ~10% inflation, and fiscal/tax policy uncertainty under EU EDP and Macroeconomic Imbalance Procedure scrutiny.",
+        "Very low domestic SME digital maturity (44% basic digital intensity; 5.2% AI adoption) limits local BizTech sales."
+      ],
+      "recommended_entry_hypothesis": "Partner-led delivery and selective outbound pilot (no fixed local entity until 2027 macro recovery)",
+      "entry_rationale": "Captures Romania's EUR 13.6/hr labor advantage and English-speaking IT partner ecosystem while insulating CCG from 2026 domestic recession and tax-policy volatility.",
+      "missing_information": [
+        "World Bank B-READY 2025 full pillar averages for Romania (Public Services and Operational Efficiency).",
+        "Impact of 2026-2027 Romanian fiscal consolidation tax changes on B2B service contracts."
+      ],
+      "suggested_next_steps": [
+        "Vet 3-5 Bucharest/Cluj IT and operations partners via EEN Romania for co-delivery support.",
+        "Reassess direct commercial expansion in H2 2027 after EC Spring 2027 Forecast and MIP review results."
+      ]
+    },
+    {
+      "country_code": "EL",
+      "country_name": "Greece",
+      "weighted_total_score": 2.93,
+      "market_summary": "Lowest-ranked candidate due to weak alignment with CCG's manufacturing and tech customer segments (15.2% industry GVA; 21.3% sophisticated cloud adoption), lower export openness (39.3% GDP), non-adjacency, and elevated 2026 inflation (4.1%), despite strong RRF-driven investment and high de jure B-READY regulatory scores.",
+      "criteria": [
+        {
+          "criterion_id": "P1_C1",
+          "pillar_id": "P1",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Moderate mid-market pool (~10.4M population), though heavily skewed toward micro/small tourism, retail, and construction firms rather than mid-market industrial exporters.",
+          "evidence": "EC SME Report 2025/2026 notes strong Greek SME employment growth (2.8%-4.2% in 2025), while Eurostat GVA shows heavy concentration in trade/tourism/real estate.",
+          "source_ids": [
+            "SRC_EC_SME_REPORT_2026",
+            "SRC_EUROSTAT_GVA_2025"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P1_C2",
+          "pillar_id": "P1",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Average real GDP growth of 1.65% across 2026F-2027F (1.8% in 2026 moderating to 1.5% in 2027) falls in the 1.5%-1.99% neutral band.",
+          "evidence": "EC Autumn 2026 Forecast projects Greek real GDP growth at 1.8% in 2026 and 1.5% in 2027-2028 as RRF inflows wind down.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P1_C3",
+          "pillar_id": "P1",
+          "score": 2,
+          "confidence": "high",
+          "rationale": "Exports of goods and services equal 39.3% of GDP (below 40% threshold), with goods exports heavily weighted toward refined oil products rather than mid-market B2B manufacturing/SaaS.",
+          "evidence": "Eurostat National Accounts shows Greek exports at 39.3% of GDP in Dec 2025; EC Autumn 2026 Forecast highlights refined petroleum products as a key trade driver.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C1",
+          "pillar_id": "P2",
+          "score": 2,
+          "confidence": "high",
+          "rationale": "Lowest industrial GVA share in the cohort (15.2%) and second-lowest sophisticated cloud adoption in the EU (21.3%), indicating weak alignment with CCG's Manufacturing and Tech/SaaS verticals.",
+          "evidence": "Eurostat 2025 GVA shows 15.2% industry and 29.7% real estate/financial/business services; Digital Decade 2026 places Greece 26th in EU sophisticated cloud (21.3%) and 24th in AI (8.9%).",
+          "source_ids": [
+            "SRC_EUROSTAT_GVA_2025",
+            "SRC_EC_DIGITAL_DECADE_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P2_C2",
+          "pillar_id": "P2",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Eurozone and EU Single Market member, but geographically non-adjacent to any of CCG's 15 existing markets.",
+          "evidence": "Greece shares no land border with CCG's existing Western, Central, or Northern European footprint.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P2_C3",
+          "pillar_id": "P2",
+          "score": 2,
+          "confidence": "medium",
+          "rationale": "Low enterprise cloud/AI readiness (21.3% cloud, 8.9% AI) and lower mid-market export intensity constrain near-term demand across CCG's three service lines.",
+          "evidence": "Digital Decade 2026 checkpoint notes Greece is off-track on 2030 digital transformation targets.",
+          "source_ids": [
+            "SRC_EC_DIGITAL_DECADE_2026"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P3_C1",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "High B-READY 2025 Regulatory Framework score (79.46) and compliant 2027 Draft Budgetary Plan, balanced against subnational administrative variation and high public debt (126.6% by 2028).",
+          "evidence": "World Bank B-READY 2025 scores Greece at 79.46 on Regulatory Framework; EC Autumn 2026 Forecast notes public debt declining to 126.6% of GDP by 2028.",
+          "source_ids": [
+            "SRC_WB_BREADY_2025",
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P3_C2",
+          "pillar_id": "P3",
+          "score": 4,
+          "confidence": "low",
+          "rationale": "Lower international mid-market B2B consultancy saturation outside Athens RRF-funded public IT projects.",
+          "evidence": "Qualitative assessment based on Greece's SME structure and RRF-driven public investment concentration.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P3_C3",
+          "pillar_id": "P3",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Strong English proficiency (EF EPI 595, Rank #10 globally; Athens 616) and Eurozone membership, tempered by local bureaucratic and tax-compliance complexity.",
+          "evidence": "EF EPI 2026 ranks Greece 10th globally (score 595); Greece is a Eurozone member.",
+          "source_ids": [
+            "SRC_EF_EPI_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C1",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "high",
+          "rationale": "Competitive hourly labor cost (~EUR 16.5-17.5/hr in 2025, ~50% below EU average) with moderated +3.9% YoY growth in Q2 2026.",
+          "evidence": "Eurostat 2025 labor cost data and Q2 2026 Euro-Indicators (+3.9% YoY) place Greece in the EUR 15.0-21.5/hr band.",
+          "source_ids": [
+            "SRC_EUROSTAT_LABOUR_LEVEL_2025",
+            "SRC_EUROSTAT_LABOUR_Q2_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P4_C2",
+          "pillar_id": "P4",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Lack of neighboring CCG hub requires dedicated travel and legal/partner onboarding investment.",
+          "evidence": "No adjacent CCG country team exists in Southeastern Europe to absorb initial launch overhead.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P4_C3",
+          "pillar_id": "P4",
+          "score": 4,
+          "confidence": "medium",
+          "rationale": "Shared Eurozone invoicing and EU regulatory playbooks apply, though geographic distance limits delivery-team sharing.",
+          "evidence": "Eurozone membership simplifies billing, while distance from Berlin/DACH reduces day-to-day operational synergy.",
+          "source_ids": [
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "qualitative"
+        },
+        {
+          "criterion_id": "P5_C1",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Active Enterprise Europe Network Greece nodes and Athens IT integrators, though many local IT firms are currently absorbed by RRF public-sector contracts.",
+          "evidence": "EC Autumn 2026 Forecast notes record-high RRF investment inflows and tight skilled labor vacancies in Greece.",
+          "source_ids": [
+            "SRC_EC_EEN_2026",
+            "SRC_EC_AUTUMN_2026_EL"
+          ],
+          "evidence_type": "proxy"
+        },
+        {
+          "criterion_id": "P5_C2",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "high",
+          "rationale": "Classified as a Moderate Innovator on the European Innovation Scoreboard 2026 (below EU average).",
+          "evidence": "EC European Innovation Scoreboard 2026 categorizes Greece as a Moderate Innovator.",
+          "source_ids": [
+            "SRC_EC_EIS_2026"
+          ],
+          "evidence_type": "direct"
+        },
+        {
+          "criterion_id": "P5_C3",
+          "pillar_id": "P5",
+          "score": 3,
+          "confidence": "medium",
+          "rationale": "Partner-led entry is theoretically feasible in Athens, but weaker mid-market export volume reduces commercial urgency for local partners.",
+          "evidence": "Lower export openness (39.3% GDP) and lower industrial GVA (15.2%) limit mutual cross-border pipeline.",
+          "source_ids": [
+            "SRC_EUROSTAT_EXPORTS_2025",
+            "SRC_EUROSTAT_GVA_2025"
+          ],
+          "evidence_type": "qualitative"
+        }
+      ],
+      "key_opportunities": [
+        "Selective digital-modernization advisory alongside Greek IT integrators supported by EU cohesion/RRF funds.",
+        "Competitive labor cost base (~EUR 17/hr) and high urban English proficiency in Athens (EF EPI 616)."
+      ],
+      "key_risks": [
+        "Poor structural alignment with CCG's core Manufacturing (40%) and Tech/SaaS (35%) customer base.",
+        "Post-RRF growth slowdown in 2027 (1.5% GDP growth) and elevated 2026 inflation (4.1%)."
+      ],
+      "recommended_entry_hypothesis": "Defer entry (monitor via EEN Greece; prioritize Czechia and Portugal first)",
+      "entry_rationale": "With 180 employees and five candidate markets, deploying leadership bandwidth to Greece yields lower strategic fit (2.33/5) and weaker mid-market export demand than Czechia (4.07) or Portugal (3.82).",
+      "missing_information": [
+        "Exact Eurostat count of Greek enterprises with 50-1,000 employees in manufacturing and ICT.",
+        "B-READY 2025 Public Services and Operational Efficiency scores for Greece."
+      ],
+      "suggested_next_steps": [
+        "Defer active market entry until at least H2 2027.",
+        "Maintain passive deal-flow visibility through Enterprise Europe Network (EEN) Greece for inbound DACH/Nordic expansion referrals."
+      ]
+    }
+  ],
+  "limitations": [
+    "All Common Chord Global (CCG) internal metrics (EUR 32M revenue, 180 employees, 15 markets, 50 partners, division weights, and segment shares) are synthetic portfolio assumptions, not verified historical financials.",
+    "Eurostat Structural Business Statistics size classes define medium enterprises as 50-249 employees and large enterprises as 250+, which does not align cleanly with CCG's 50-1,000 employee target band.",
+    "Exact country-level Eurostat sbs_sc_ovw enterprise counts and complete 3-pillar World Bank B-READY 2025 scores for all five countries were partially constrained by public PDF/snippet access without paid APIs; proxy indicators and explicit confidence tags are used accordingly.",
+    "Competitive intensity (P3_C2) and partnership-led entry receptivity (P5_C3) rely on qualitative anchors rather than standardized cross-country statistical series."
+  ]
+}

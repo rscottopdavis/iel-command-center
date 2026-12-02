@@ -1,0 +1,37 @@
+{
+ "version": "launch-links/0.6",
+ "approved": [
+  {
+   "id": "chord",
+   "url": "https://iel-chord.streamlit.app/"
+  },
+  {
+   "id": "overture",
+   "url": "overture/"
+  },
+  {
+   "id": "impact",
+   "url": "labs/impact.html"
+  },
+  {
+   "id": "tempo",
+   "url": "https://iel-tempo.streamlit.app/"
+  },
+  {
+   "id": "soundcheck",
+   "url": "https://iel-soundcheck.streamlit.app/"
+  },
+  {
+   "id": "retrieval",
+   "url": "labs/retrieval.html"
+  },
+  {
+   "id": "echo",
+   "url": "https://iel-echo.streamlit.app/"
+  },
+  {
+   "id": "skills",
+   "url": "https://iel-skills.streamlit.app/"
+  }
+ ]
+}

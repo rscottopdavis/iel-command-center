@@ -1,0 +1,195 @@
+"""IEL Enterprise Command Center — public edition (one entry point for the public IEL products).
+
+Run: streamlit run streamlit_app.py
+Each visitor gets their own CommandCenter (Tempo ledger and trace) in st.session_state; nothing is shared or stored.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+from cc.journey import INTEGRATION_LABELS, SCENARIOS, CommandCenter  # noqa: E402
+from cc.public_portfolio import enterprise_overview, product_cards, supporting_links  # noqa: E402
+
+st.set_page_config(page_title="IEL · Enterprise Command Center", page_icon="🎼", layout="wide")
+st.markdown("""<style>
+.iel-head{background:#142d30;color:#f5f1e8;padding:22px 26px;border-radius:6px;margin-bottom:14px}
+.iel-head b{color:#d8b77a}.iel-head small{color:#c9d8d4}
+.badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:.75rem;font-weight:700;margin-right:6px}
+.runtime_same_process{background:#dcebe5;color:#1f5e4b}.fixed_snapshot_lookup{background:#e3e9f5;color:#2c4a7a}
+.verified_evidence_read{background:#e6efe9;color:#315d58}.curated_association{background:#f3ead6;color:#6b4a14}
+.separate_track{background:#ece7f3;color:#57407a}.unavailable{background:#f4dcd9;color:#9e332b}
+</style>""", unsafe_allow_html=True)
+
+if "cc" not in st.session_state:          # per visitor: never shared between sessions
+    st.session_state.cc = CommandCenter()
+cc: CommandCenter = st.session_state.cc
+links = supporting_links()
+
+
+def badge(integration: str, status: str = "ok") -> str:
+    cls = integration if status == "ok" else "unavailable"
+    text = INTEGRATION_LABELS[integration] + ("" if status == "ok" else " · UNAVAILABLE")
+    return f'<span class="badge {cls}">{text}</span>'
+
+
+def show_step(i: int, s) -> None:
+    with st.container(border=True):
+        st.markdown(f"**{i}. {s.product} — {s.title}**  " + badge(s.integration, s.status), unsafe_allow_html=True)
+        if s.note:
+            st.caption(s.note)
+        d = s.data
+        if s.status != "ok":
+            st.error("Not available; nothing is simulated in its place.")
+        elif s.product == "Chord":
+            status = "Blocked — no quote" if d["status"] == "blocked" else "Pending human review"
+            st.markdown(f"#### {status} · {d['required_review'] or 'remediation required'}")
+            st.markdown(f"Partner **{d['selected_partner'] or '—'}** · margin **"
+                        f"{(d['margin_pct_display'] + '%') if d['margin_pct_display'] else 'n/a'}**")
+            st.caption(f"Approval status: `{d['approval_status']}` · block reasons: {d['block_reasons'] or 'none'} · "
+                       f"record sha256 {d['record_sha256'][:16]} · policy {d['context']['policy_version']}")
+        elif s.product == "Tempo":
+            st.markdown(f"Intake **{d['intake']}** · decision `{d['decision_key']}` · "
+                        + ("**duplicate: existing tasks returned, none created**" if d["duplicate"] else "new tasks created")
+                        + f" · source record unchanged: **{d['source_record_unchanged']}**")
+            st.dataframe(pd.DataFrame(d["tasks"]), hide_index=True, use_container_width=True)
+        elif s.product == "Harmony":
+            st.markdown(f"Proposed accountable owner: **{d['accountable']}** — {d['note']}  \n"
+                        f"Scenario on the Harmony page: *{d['scenario']}* ([open]({d['page']}))")
+        elif s.product == "Echo":
+            st.caption(f"Query `{d['query']}` · {d['snapshot_date']} · integrity problems: "
+                       f"{d['integrity_problems'] or 'none'}" + (f" · not found: {d['missing_terms']}" if d["missing_terms"] else ""))
+            for h in d["hits"]:
+                st.text(f"[{h['authority']}] {h['title']} — {h['section']}\n{h['excerpt']}")
+                st.caption(f"{h['source_path']} · corpus id {h['source_commit']} · sha256 {h['sha256']}")
+        elif s.product == "Soundcheck":
+            c = st.columns(4)
+            c[0].metric("Responses checks_passed", d["responses_checks_passed"])
+            c[1].metric("Structured claims", d["claims_validated"])
+            c[2].metric("Negotiations ≥ 32%", d["negotiations_meeting_32"])
+            c[3].metric("Critical rejections", d["critical_rejections"])
+            if d.get("this_scenario"):
+                st.dataframe(pd.DataFrame(d["this_scenario"]), hide_index=True, use_container_width=True)
+            if d.get("negotiations"):
+                st.dataframe(pd.DataFrame(d["negotiations"]), hide_index=True, use_container_width=True)
+
+
+st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE LAB · ENTERPRISE COMMAND CENTER<br>'
+            '<small>Six products for one fictional company, Common Chord Global. Public edition. Synthetic data. '
+            'Humans decide.</small></div>', unsafe_allow_html=True)
+
+t_ent, t_prod, t_demo, t_strat, t_impact, t_assure, t_trace = st.tabs(
+    ["Enterprise", "Products", "Guided commercial demo", "Strategic track", "Business impact", "Assurance",
+     "Trace & export"])
+
+with t_ent:
+    o = enterprise_overview()
+    st.markdown("#### Common Chord Global (fictional)")
+    for line in o["lines"]:
+        st.markdown(f"- {line}")
+    st.caption(o["note"] + (f" Source: `{o['source']['source_path']}` · {o['source']['source_branch']} "
+                            f"(via Echo public edition, sha256 {o['source']['sha256'][:16]})" if o["source"] else ""))
+    st.markdown("#### How the products connect")
+    st.dataframe(pd.DataFrame([
+        {"link": "Chord → Tempo", "type": INTEGRATION_LABELS["runtime_same_process"],
+         "what happens": "Chord's decision record (exact live Chord code and data) is passed in-process into Tempo's intake and ledger"},
+        {"link": "Chord/Tempo → Harmony", "type": INTEGRATION_LABELS["curated_association"],
+         "what happens": "Hand-maintained mapping to the proposed ownership scenario"},
+        {"link": "Journey → Echo", "type": INTEGRATION_LABELS["fixed_snapshot_lookup"],
+         "what happens": "Echo searches the approved public corpus ccg-public-corpus/0.2; no live sync"},
+        {"link": "Journey → Soundcheck", "type": INTEGRATION_LABELS["verified_evidence_read"],
+         "what happens": "Read-only metrics from the hash-verified public evidence file (historical results)"},
+        {"link": "Overture", "type": INTEGRATION_LABELS["separate_track"],
+         "what happens": "Strategic research on markets outside the current footprint; not fed into Chord"},
+    ]), hide_index=True, use_container_width=True)
+
+with t_prod:
+    cards = product_cards()
+    for row in (cards[:3], cards[3:]):
+        cols = st.columns(3)
+        for col, c in zip(cols, row):
+            with col.container(border=True):
+                st.markdown(f"### {c['name'].lower()}<span style='color:#a67a37'>.</span>", unsafe_allow_html=True)
+                st.markdown(f"**{c['tagline']}**  \n{c['status']}")
+                st.caption(f"Evidence: {c['evidence']}")
+                if c["url"]:
+                    st.markdown(f"[Open {c['name']} ↗]({c['url']})")
+    st.markdown("**Supporting capabilities:** "
+                + " · ".join(f"[{n} ↗]({links[k]})" for k, n in (("impact", "Business-impact simulator"),
+                                                                ("retrieval", "Retrieval Lab"), ("skills", "Skills library"))
+                             if k in links))
+
+with t_demo:
+    st.markdown("Pick a quote. Chord evaluates it, Tempo receives the **same record object**, and the remaining "
+                "products add accountability, knowledge and assurance. Badges show what is actually connected.")
+    key = st.radio("Scenario", list(SCENARIOS), format_func=lambda k: SCENARIOS[k]["label"], horizontal=True)
+    c1, c2 = st.columns([1, 1])
+    if c1.button("▶ Run journey", type="primary"):
+        st.session_state.last = (key, cc.run_commercial(key))
+    if c2.button("↺ Reset demo"):
+        cc.reset()
+        st.session_state.pop("last", None)
+        st.rerun()
+    if "last" in st.session_state:
+        k, steps = st.session_state.last
+        st.markdown(f"#### {SCENARIOS[k]['label']}")
+        for i, s in enumerate(steps, 1):
+            show_step(i, s)
+        st.info("Human authority: no step approves the quote. The review (or remediation) is done by a person; "
+                "Tempo keeps a hold on customer commitment until then. Run the same scenario again to see duplicate "
+                "handling.")
+    st.caption(f"Journeys run in your session: {cc.trace.journeys or 'none'} · Tempo tasks in your ledger: "
+               f"{len(cc.ledger.tasks) if cc.ledger else 'Tempo unavailable'}")
+
+with t_strat:
+    if st.button("Load strategic expansion track"):
+        st.session_state.strat = cc.run_strategic()
+    s = st.session_state.get("strat")
+    if s:
+        st.markdown(badge(s.integration, s.status), unsafe_allow_html=True)
+        st.caption(s.note)
+        if s.status == "ok":
+            st.dataframe(pd.DataFrame(s.data["markets"]), hide_index=True, use_container_width=True)
+            st.caption(f"Research as of {s.data['research_as_of']} · dataset {s.data['dataset_sha256']} · "
+                       f"{s.data['dataset_verification']}")
+            v = s.data.get("deterministic_scoring")
+            if v:
+                st.markdown(f"**Deterministic scoring:** [{v['label']} ↗]({v['url']})")
+
+with t_impact:
+    st.warning("Hypothetical business case only. Synthetic company baseline and analyst assumptions; "
+               "no measured ROI, forecast or financial advice.")
+    if "impact" in links:
+        st.markdown(f"The business-impact simulator is published separately: [Open the simulator ↗]({links['impact']}). "
+                    "It runs entirely in your browser and keeps all seven hypothetical-outcome disclosures.")
+
+with t_assure:
+    a = cc.assurance_overview()
+    st.markdown(badge(a.integration, a.status), unsafe_allow_html=True)
+    show_step(1, a)
+    st.warning("Known limitations: structured validation is not semantic verification · 9 responses only (one per "
+               "provider per scenario) · Austria replacement runs · the qualitative evaluator is also an evaluated "
+               "provider · historical results on private evaluation assets, not public-corpus results.")
+    if "soundcheck" in (lk := {c["id"]: c["url"] for c in product_cards()}):
+        st.markdown(f"[Open the Soundcheck evidence dashboard ↗]({lk['soundcheck']})")
+
+with t_trace:
+    st.markdown(f"Steps recorded in your session: **{len(cc.trace.steps)}** · journeys: {cc.trace.journeys or 'none'}")
+    c1, c2, c3 = st.columns(3)
+    c1.download_button("Download trace (JSON)", cc.trace.export_json(), file_name="iel_demo_trace.json",
+                       mime="application/json")
+    c2.download_button("Download trace (Markdown)", cc.trace.export_markdown(), file_name="iel_demo_trace.md",
+                       mime="text/markdown")
+    if c3.button("↺ Reset trace and ledger"):
+        cc.reset()
+        st.session_state.pop("last", None)
+        st.session_state.pop("strat", None)
+        st.rerun()
+    with st.expander("Preview JSON"):
+        st.code(cc.trace.export_json()[:8000], language="json")
