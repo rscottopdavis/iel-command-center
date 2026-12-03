@@ -2,6 +2,11 @@
 
 Run: streamlit run streamlit_app.py
 Each visitor gets their own CommandCenter (Tempo ledger and trace) in st.session_state; nothing is shared or stored.
+
+UX batch A (UX-013, UX-014; 2026-12-03): presentation only. A first-time "Start here" panel, the guided demo as the
+opening tab, an outcome summary before the step detail, and friendly display labels. Raw identifiers, the trace and
+its exports, the journey, Chord/Tempo computations and governance are unchanged; the friendly labels below are used
+for display only and fall back to the raw value for anything not listed.
 """
 from __future__ import annotations
 
@@ -17,14 +22,34 @@ sys.path.insert(0, str(HERE))
 from cc.journey import INTEGRATION_LABELS, SCENARIOS, CommandCenter  # noqa: E402
 from cc.public_portfolio import enterprise_overview, product_cards, supporting_links  # noqa: E402
 
+# Display-only wording (UX-014). The trace and exports keep INTEGRATION_LABELS and the raw field values.
+DISPLAY_INTEGRATION = {**INTEGRATION_LABELS,
+                       "runtime_same_process": "Live calculation on synthetic data (same process)"}
+TASK_LABELS = {
+    "review:sales": "Review the quote",
+    "review:finance": "Review the margin exception",
+    "hold_customer_communication": "Hold customer communication until review",
+    "remediate_partner_eligibility": "Find or verify an eligible partner",
+    "confirm_feasibility_after_remediation": "Confirm feasibility once a partner is found",
+}
+TASK_STATUS = {"open": "Open", "waiting": "Waiting on an earlier task", "done": "Done"}
+BLOCK_REASONS = {"no_eligible_partner": "No eligible partner"}
+GUIDED_TAB = "Guided commercial demo"
+
 st.set_page_config(page_title="IEL · Enterprise Command Center", page_icon="🎼", layout="wide")
 st.markdown("""<style>
 .iel-head{background:#142d30;color:#f5f1e8;padding:22px 26px;border-radius:6px;margin-bottom:14px}
 .iel-head b{color:#d8b77a}.iel-head small{color:#c9d8d4}
+.iel-nav{display:inline-block;margin-top:8px;font-size:.85rem}.iel-nav a{color:#f5f1e8;text-underline-offset:3px}
+.iel-nav a:hover{color:#d8b77a}.iel-nav a:focus-visible{outline:3px solid #b38438;outline-offset:3px}
 .badge{display:inline-block;padding:2px 8px;border-radius:3px;font-size:.75rem;font-weight:700;margin-right:6px}
 .runtime_same_process{background:#dcebe5;color:#1f5e4b}.fixed_snapshot_lookup{background:#e3e9f5;color:#2c4a7a}
 .verified_evidence_read{background:#e6efe9;color:#315d58}.curated_association{background:#f3ead6;color:#6b4a14}
 .separate_track{background:#ece7f3;color:#57407a}.unavailable{background:#f4dcd9;color:#9e332b}
+.iel-start{border:1px solid #d9dfd6;border-left:4px solid #315d58;background:#fcfaf5;padding:16px 20px;border-radius:6px;margin-bottom:10px}
+.iel-start h3{margin:0 0 6px;font-size:1.15rem;color:#142d30}.iel-start p{margin:4px 0;color:#26393b}
+.iel-start ol{margin:8px 0 4px 1.2em;padding:0}.iel-start li{margin:2px 0}
+.iel-start .meta{font-size:.85rem;color:#526663}
 </style>""", unsafe_allow_html=True)
 
 if "cc" not in st.session_state:          # per visitor: never shared between sessions
@@ -35,8 +60,47 @@ links = supporting_links()
 
 def badge(integration: str, status: str = "ok") -> str:
     cls = integration if status == "ok" else "unavailable"
-    text = INTEGRATION_LABELS[integration] + ("" if status == "ok" else " · UNAVAILABLE")
+    text = DISPLAY_INTEGRATION[integration] + ("" if status == "ok" else " · UNAVAILABLE")
     return f'<span class="badge {cls}">{text}</span>'
+
+
+def task_label(action: str) -> str:
+    return TASK_LABELS.get(action, action)
+
+
+def chord_status_label(d: dict) -> str:
+    if d["status"] == "blocked":
+        reasons = ", ".join(BLOCK_REASONS.get(r, r) for r in d["block_reasons"]) or "blocked"
+        return f"Blocked: {reasons.lower()}; remediation needed, no quote"
+    return f"Awaiting {d['required_review']}" if d["required_review"] else "Pending human review"
+
+
+def show_outcome(steps) -> None:
+    """Business summary of a journey, built only from the step data (UX-014)."""
+    ch = next((s for s in steps if s.product == "Chord" and s.status == "ok"), None)
+    te = next((s for s in steps if s.product == "Tempo" and s.status == "ok"), None)
+    if not ch:
+        st.error("Chord was not available, so there is no commercial outcome to summarise.")
+        return
+    d = ch.data
+    with st.container(border=True):
+        st.markdown("##### Commercial outcome")
+        c = st.columns(5)
+        c[0].metric("Partner", d["selected_partner"] or "None eligible")
+        c[1].metric("Margin", f"{d['margin_pct_display']}%" if d["margin_pct_display"] else "n/a")
+        c[2].metric("Review owner", d["required_review"] or "None yet")
+        c[3].metric("Status", "Blocked" if d["status"] == "blocked" else "Awaiting review")
+        c[4].metric("Simulated tasks", len(te.data["tasks"]) if te else "n/a")
+        st.markdown(f"**{chord_status_label(d)}.** Nothing has been approved; a person makes the decision.")
+        if te:
+            open_tasks = [t for t in te.data["tasks"] if t["status"] == "open"]
+            if open_tasks:
+                st.markdown("**Next steps (simulated tasks):**\n" + "\n".join(
+                    f"- **{t['owner']}:** {task_label(t['action'])}" for t in open_tasks))
+            if te.data["duplicate"]:
+                st.success("Repeat submission recognised: Tempo returned the existing tasks and created none.")
+        st.caption("Live calculation on synthetic data: Chord's engine ran in this session on the fictional company's "
+                   "data. No real enterprise data, customer or approval is involved; tasks are simulated.")
 
 
 def show_step(i: int, s) -> None:
@@ -52,13 +116,19 @@ def show_step(i: int, s) -> None:
             st.markdown(f"#### {status} · {d['required_review'] or 'remediation required'}")
             st.markdown(f"Partner **{d['selected_partner'] or '—'}** · margin **"
                         f"{(d['margin_pct_display'] + '%') if d['margin_pct_display'] else 'n/a'}**")
-            st.caption(f"Approval status: `{d['approval_status']}` · block reasons: {d['block_reasons'] or 'none'} · "
-                       f"record sha256 {d['record_sha256'][:16]} · policy {d['context']['policy_version']}")
+            with st.expander("Technical detail: record identifiers"):
+                st.caption(f"Approval status: `{d['approval_status']}` · block reasons: {d['block_reasons'] or 'none'} · "
+                           f"record sha256 {d['record_sha256'][:16]} · policy {d['context']['policy_version']}")
         elif s.product == "Tempo":
-            st.markdown(f"Intake **{d['intake']}** · decision `{d['decision_key']}` · "
-                        + ("**duplicate: existing tasks returned, none created**" if d["duplicate"] else "new tasks created")
-                        + f" · source record unchanged: **{d['source_record_unchanged']}**")
-            st.dataframe(pd.DataFrame(d["tasks"]), hide_index=True, use_container_width=True)
+            st.markdown(("**Repeat submission: existing tasks returned, none created**" if d["duplicate"]
+                         else "**New simulated tasks created**")
+                        + f" · intake {d['intake']} · Chord's record unchanged: **{d['source_record_unchanged']}**")
+            st.dataframe(pd.DataFrame([{"owner": t["owner"], "task": task_label(t["action"]),
+                                        "status": TASK_STATUS.get(t["status"], t["status"])} for t in d["tasks"]]),
+                         hide_index=True, use_container_width=True)
+            with st.expander("Technical detail: decision key and raw task fields"):
+                st.caption(f"Decision `{d['decision_key']}`")
+                st.dataframe(pd.DataFrame(d["tasks"]), hide_index=True, use_container_width=True)
         elif s.product == "Harmony":
             st.markdown(f"Proposed accountable owner: **{d['accountable']}** — {d['note']}  \n"
                         f"Scenario on the Harmony page: *{d['scenario']}* ([open]({d['page']}))")
@@ -70,7 +140,7 @@ def show_step(i: int, s) -> None:
                 st.caption(f"{h['source_path']} · corpus id {h['source_commit']} · sha256 {h['sha256']}")
         elif s.product == "Soundcheck":
             c = st.columns(4)
-            c[0].metric("Responses checks_passed", d["responses_checks_passed"])
+            c[0].metric("Responses passing checks", d["responses_checks_passed"])
             c[1].metric("Structured claims", d["claims_validated"])
             c[2].metric("Negotiations ≥ 32%", d["negotiations_meeting_32"])
             c[3].metric("Critical rejections", d["critical_rejections"])
@@ -82,11 +152,27 @@ def show_step(i: int, s) -> None:
 
 st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE LAB · ENTERPRISE COMMAND CENTER<br>'
             '<small>Six products for one fictional company, Common Chord Global. Public edition. Synthetic data. '
-            'Humans decide.</small></div>', unsafe_allow_html=True)
+            'Humans decide.</small><br><span class="iel-nav">'
+            '<a href="https://scottdavis.de/iel-portfolio/" target="_top">← IEL portfolio and case studies</a> · '
+            '<a href="https://scottdavis.de/" target="_top">Scott Davis — personal portfolio</a></span></div>',
+            unsafe_allow_html=True)
 
-t_ent, t_prod, t_demo, t_strat, t_impact, t_assure, t_trace = st.tabs(
-    ["Enterprise", "Products", "Guided commercial demo", "Strategic track", "Business impact", "Assurance",
-     "Trace & export"])
+st.markdown(
+    '<div class="iel-start"><h3>Start here: follow one quote from price to accountable follow-up</h3>'
+    '<p><b>The business problem.</b> A recurring-service quote needs an eligible partner, a protected margin and the '
+    'right human reviewer, and the follow-up should not depend on email and memory.</p>'
+    '<p class="meta"><b>The company:</b> Common Chord Global, a fictional Berlin-based B2B services firm '
+    '(15 markets, 50 partners). All data is synthetic.</p>'
+    '<ol><li>Stay on <b>Guided commercial demo</b> (open below).</li>'
+    '<li>Choose a scenario: Sweden, Austria or Finland.</li>'
+    '<li>Press <b>Run journey</b> and read the commercial outcome first; the step detail follows.</li></ol>'
+    '<p class="meta">Live calculation on synthetic data: the engine really runs, on fictional data. '
+    'Nothing is approved and no real customer or company data is used.</p></div>',
+    unsafe_allow_html=True)
+
+t_demo, t_ent, t_prod, t_strat, t_impact, t_assure, t_trace = st.tabs(
+    [GUIDED_TAB, "Enterprise", "Products", "Strategic track", "Business impact", "Assurance",
+     "Trace & export"], default=GUIDED_TAB)
 
 with t_ent:
     o = enterprise_overview()
@@ -97,15 +183,15 @@ with t_ent:
                             f"(via Echo public edition, sha256 {o['source']['sha256'][:16]})" if o["source"] else ""))
     st.markdown("#### How the products connect")
     st.dataframe(pd.DataFrame([
-        {"link": "Chord → Tempo", "type": INTEGRATION_LABELS["runtime_same_process"],
-         "what happens": "Chord's decision record (exact live Chord code and data) is passed in-process into Tempo's intake and ledger"},
-        {"link": "Chord/Tempo → Harmony", "type": INTEGRATION_LABELS["curated_association"],
+        {"link": "Chord → Tempo", "type": DISPLAY_INTEGRATION["runtime_same_process"],
+         "what happens": "Chord's decision record (exact live Chord code, synthetic data) is passed in-process into Tempo's intake and ledger"},
+        {"link": "Chord/Tempo → Harmony", "type": DISPLAY_INTEGRATION["curated_association"],
          "what happens": "Hand-maintained mapping to the proposed ownership scenario"},
-        {"link": "Journey → Echo", "type": INTEGRATION_LABELS["fixed_snapshot_lookup"],
+        {"link": "Journey → Echo", "type": DISPLAY_INTEGRATION["fixed_snapshot_lookup"],
          "what happens": "Echo searches the approved public corpus ccg-public-corpus/0.2; no live sync"},
-        {"link": "Journey → Soundcheck", "type": INTEGRATION_LABELS["verified_evidence_read"],
+        {"link": "Journey → Soundcheck", "type": DISPLAY_INTEGRATION["verified_evidence_read"],
          "what happens": "Read-only metrics from the hash-verified public evidence file (historical results)"},
-        {"link": "Overture", "type": INTEGRATION_LABELS["separate_track"],
+        {"link": "Overture", "type": DISPLAY_INTEGRATION["separate_track"],
          "what happens": "Strategic research on markets outside the current footprint; not fed into Chord"},
     ]), hide_index=True, use_container_width=True)
 
@@ -126,8 +212,9 @@ with t_prod:
                              if k in links))
 
 with t_demo:
-    st.markdown("Pick a quote. Chord evaluates it, Tempo receives the **same record object**, and the remaining "
-                "products add accountability, knowledge and assurance. Badges show what is actually connected.")
+    st.markdown("Pick a quote. Chord prices it and names the human reviewer, Tempo receives exactly the record Chord "
+                "produced, and the remaining products add accountability, knowledge and assurance. Badges show what "
+                "is actually connected.")
     key = st.radio("Scenario", list(SCENARIOS), format_func=lambda k: SCENARIOS[k]["label"], horizontal=True)
     c1, c2 = st.columns([1, 1])
     if c1.button("▶ Run journey", type="primary"):
@@ -139,6 +226,8 @@ with t_demo:
     if "last" in st.session_state:
         k, steps = st.session_state.last
         st.markdown(f"#### {SCENARIOS[k]['label']}")
+        show_outcome(steps)
+        st.markdown("##### How each product contributed")
         for i, s in enumerate(steps, 1):
             show_step(i, s)
         st.info("Human authority: no step approves the quote. The review (or remediation) is done by a person; "
