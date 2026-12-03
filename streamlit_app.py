@@ -212,6 +212,8 @@ st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE
 
 st.markdown(
     '<div class="iel-start"><h3>A guided business example: one customer request, from price to the person who decides</h3>'
+    '<p><b>What this helps you do:</b> see, in about three minutes, how one request moves from a price to the person '
+    'who must review it and the follow-up tasks, and which parts of the lab take part.</p>'
     '<dl><dt>Situation</dt><dd>Imagine a customer wants to buy recurring services in another country. We need a '
     'suitable local partner, a price that makes business sense and a clear person responsible for reviewing the '
     'decision.</dd>'
@@ -223,6 +225,14 @@ st.markdown(
     'The detail follows.</li></ol></dd></dl>'
     '<p class="meta"><b>Two terms.</b> <i>Margin</i> is the percentage of revenue left after the direct costs '
     'included in this model. An <i>unsuitable partner</i> means: do not quote yet.</p>'
+    '<p class="meta"><b>Try this example (tested):</b> choose <i>Standard request — Sweden</i> and press '
+    '<b>Run journey</b>. Expected: partner P030, margin 32.0000%, Sales review, and two simulated Sales tasks. '
+    'Press <b>Run journey</b> again: the repeat is recognised and no new tasks are created. '
+    '<b>↺ Reset demo</b> starts over.</p>'
+    '<p class="meta"><b>What this cannot tell you:</b> only the step from Commercial Decision Support to Workflow '
+    '&amp; Follow-up is a live calculation; the other links are a hand-maintained mapping, a fixed snapshot search '
+    'or a read of recorded evidence, as listed under <i>How the tools connect</i> in the <b>Company &amp; connections</b> tab. It shows how a decision could be '
+    'organised, not how a real company performs, and it approves nothing.</p>'
     '<p class="meta"><b>The company:</b> Common Chord Global, a fictional Berlin-based B2B services firm '
     '(15 markets, 50 partners). All data is synthetic. The calculation really runs, on fictional data; nothing is '
     'approved and the follow-up tasks are simulated.</p></div>',
