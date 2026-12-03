@@ -7,6 +7,12 @@ UX batch A (UX-013, UX-014; 2026-12-03): presentation only. A first-time "Start 
 opening tab, an outcome summary before the step detail, and friendly display labels. Raw identifiers, the trace and
 its exports, the journey, Chord/Tempo computations and governance are unchanged; the friendly labels below are used
 for display only and fall back to the raw value for anything not listed.
+
+UX Sprint 4 (UX-044, UX-045, UX-046; 2026-12-03): presentation only. The app is framed as an optional guided business
+example: a plain situation panel, human-friendly scenario names (country second), a plain-language outcome first
+(what the system found, why it matters, what a person does next, built only from the existing step fields), function-
+first product names, and the connection table as wrapping rows. Scenario keys, presets, numbers, review routing, the
+Tempo ledger, the trace and its exports are unchanged.
 """
 from __future__ import annotations
 
@@ -34,9 +40,24 @@ TASK_LABELS = {
 }
 TASK_STATUS = {"open": "Open", "waiting": "Waiting on an earlier task", "done": "Done"}
 BLOCK_REASONS = {"no_eligible_partner": "No eligible partner"}
-GUIDED_TAB = "Guided commercial demo"
+GUIDED_TAB = "Guided business example"
+# UX-044: display names only; the scenario keys, presets and SCENARIOS labels (used in the trace) are unchanged.
+SCENARIO_NAMES = {"sweden": "Standard request — Sweden", "austria": "Profitability concern — Austria",
+                  "finland": "No suitable partner — Finland"}
+# Brief section C: the visitor-facing function first, the existing brand second.
+FUNCTION_NAMES = {"Overture": "Market Expansion", "Chord": "Commercial Decision Support", "Tempo": "Workflow & Follow-up",
+                  "Harmony": "Organizational Design", "Echo": "Company Knowledge", "Soundcheck": "AI Reliability & Testing"}
+LAB_OVERVIEW = "https://scottdavis.de/enterprise-lab/"
 
-st.set_page_config(page_title="IEL · Enterprise Command Center", page_icon="🎼", layout="wide")
+
+def scenario_name(key: str) -> str:
+    return SCENARIO_NAMES.get(key, SCENARIOS[key]["label"])
+
+
+def product_name(brand: str) -> str:
+    return f"{FUNCTION_NAMES[brand]} ({brand})" if brand in FUNCTION_NAMES else brand
+
+st.set_page_config(page_title="Guided Business Example · The Intelligent Enterprise Lab", page_icon="🎼", layout="wide")
 st.markdown("""<style>
 .iel-head{background:#142d30;color:#f5f1e8;padding:22px 26px;border-radius:6px;margin-bottom:14px}
 .iel-head b{color:#d8b77a}.iel-head small{color:#c9d8d4}
@@ -50,6 +71,9 @@ st.markdown("""<style>
 .iel-start h3{margin:0 0 6px;font-size:1.15rem;color:#142d30}.iel-start p{margin:4px 0;color:#26393b}
 .iel-start ol{margin:8px 0 4px 1.2em;padding:0}.iel-start li{margin:2px 0}
 .iel-start .meta{font-size:.85rem;color:#526663}
+.iel-start dl{margin:8px 0 4px}.iel-start dt{font-weight:700;color:#142d30;margin-top:8px}.iel-start dd{margin:2px 0 0}
+.iel-conn{border:1px solid #d9dfd6;border-radius:6px;padding:10px 14px;margin:0 0 8px;background:#fcfaf5}
+.iel-conn b{color:#142d30}.iel-conn p{margin:4px 0 0;overflow-wrap:anywhere}
 </style>""", unsafe_allow_html=True)
 
 if "cc" not in st.session_state:          # per visitor: never shared between sessions
@@ -75,16 +99,44 @@ def chord_status_label(d: dict) -> str:
     return f"Awaiting {d['required_review']}" if d["required_review"] else "Pending human review"
 
 
+def plain_outcome(d: dict, open_tasks: list) -> tuple[str, str, str]:
+    """UX-044: what the system found, why it matters, what a person does next. Built only from the existing step
+    fields (status, partner, margin, review route, open simulated tasks); no new figures, advice or approvals."""
+    margin = f"{d['margin_pct_display']}%" if d["margin_pct_display"] else None
+    if d["status"] == "blocked":
+        reasons = ", ".join(BLOCK_REASONS.get(r, r) for r in d["block_reasons"]).lower() or "a blocking issue"
+        found = f"No quote was produced: {reasons}."
+        why = ("Quoting without a suitable partner would promise a service nobody is set up to deliver. "
+               "An unsuitable partner means: do not quote yet.")
+    else:
+        found = (f"A suitable partner ({d['selected_partner']}) and a margin of {margin or 'n/a'}. Company policy routes "
+                 f"this quote to {d['required_review'] or 'a human reviewer'}.")
+        why = ("The margin is lower than a standard quote allows, so Finance looks at it before anything is offered."
+               if d["required_review"] == "Finance review" else
+               "Partner and margin need no exception, so the usual Sales check is enough before anything is offered."
+               if d["required_review"] == "Sales review" else
+               "A person has to review the quote before anything is offered.")
+    nxt = ("; ".join(f"{t['owner']}: {task_label(t['action']).lower()}" for t in open_tasks)
+           if open_tasks else "A person reviews the decision record.")
+    return found, why, nxt + ". These tasks are simulated; nothing is sent or approved."
+
+
 def show_outcome(steps) -> None:
-    """Business summary of a journey, built only from the step data (UX-014)."""
+    """Business summary of a journey, built only from the step data (UX-014; plain-language blocks UX-044)."""
     ch = next((s for s in steps if s.product == "Chord" and s.status == "ok"), None)
     te = next((s for s in steps if s.product == "Tempo" and s.status == "ok"), None)
     if not ch:
         st.error("Chord was not available, so there is no commercial outcome to summarise.")
         return
     d = ch.data
+    found, why, nxt = plain_outcome(d, [t for t in te.data["tasks"] if t["status"] == "open"] if te else [])
+    cols = st.columns(3)
+    for col, (head, body) in zip(cols, (("What the system found", found), ("Why it matters", why),
+                                        ("What a person does next", nxt))):
+        with col.container(border=True):
+            st.markdown(f"**{head}**  \n{body}")
     with st.container(border=True):
-        st.markdown("##### Commercial outcome")
+        st.markdown("##### The figures behind it")
         c = st.columns(5)
         c[0].metric("Partner", d["selected_partner"] or "None eligible")
         c[1].metric("Margin", f"{d['margin_pct_display']}%" if d["margin_pct_display"] else "n/a")
@@ -105,7 +157,7 @@ def show_outcome(steps) -> None:
 
 def show_step(i: int, s) -> None:
     with st.container(border=True):
-        st.markdown(f"**{i}. {s.product} — {s.title}**  " + badge(s.integration, s.status), unsafe_allow_html=True)
+        st.markdown(f"**{i}. {product_name(s.product)} — {s.title}**  " + badge(s.integration, s.status), unsafe_allow_html=True)
         if s.note:
             st.caption(s.note)
         d = s.data
@@ -150,28 +202,34 @@ def show_step(i: int, s) -> None:
                 st.dataframe(pd.DataFrame(d["negotiations"]), hide_index=True, use_container_width=True)
 
 
-st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE LAB · ENTERPRISE COMMAND CENTER<br>'
-            '<small>Six products for one fictional company, Common Chord Global. Public edition. Synthetic data. '
-            'Humans decide.</small><br><span class="iel-nav">'
-            '<a href="https://scottdavis.de/iel-portfolio/" target="_top">← IEL portfolio and case studies</a> · '
-            '<a href="https://scottdavis.de/" target="_top">Scott Davis — personal portfolio</a></span></div>',
+st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE LAB · GUIDED BUSINESS EXAMPLE<br>'
+            '<small>Enterprise Command Center. One fictional company, Common Chord Global. Synthetic data. '
+            'People decide.</small><br><span class="iel-nav">'
+            f'<a href="{LAB_OVERVIEW}" target="_top">← Lab overview</a> · '
+            '<a href="https://scottdavis.de/iel-portfolio/" target="_top">All tools and case studies</a> · '
+            '<a href="https://scottdavis.de/" target="_top">Scott Davis</a></span></div>',
             unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="iel-start"><h3>Start here: follow one quote from price to accountable follow-up</h3>'
-    '<p><b>The business problem.</b> A recurring-service quote needs an eligible partner, a protected margin and the '
-    'right human reviewer, and the follow-up should not depend on email and memory.</p>'
+    '<div class="iel-start"><h3>A guided business example: one customer request, from price to the person who decides</h3>'
+    '<dl><dt>Situation</dt><dd>Imagine a customer wants to buy recurring services in another country. We need a '
+    'suitable local partner, a price that makes business sense and a clear person responsible for reviewing the '
+    'decision.</dd>'
+    '<dt>Before</dt><dd>A salesperson searches documents, asks several teams and manually checks costs; information '
+    'can be incomplete or inconsistent.</dd>'
+    '<dt>What you can try</dt><dd><ol><li>Choose one of three examples below.</li>'
+    '<li>Press <b>Run journey</b>.</li>'
+    '<li>Read the outcome first: what the system found, why it matters and what a person does next. '
+    'The detail follows.</li></ol></dd></dl>'
+    '<p class="meta"><b>Two terms.</b> <i>Margin</i> is the percentage of revenue left after the direct costs '
+    'included in this model. An <i>unsuitable partner</i> means: do not quote yet.</p>'
     '<p class="meta"><b>The company:</b> Common Chord Global, a fictional Berlin-based B2B services firm '
-    '(15 markets, 50 partners). All data is synthetic.</p>'
-    '<ol><li>Stay on <b>Guided commercial demo</b> (open below).</li>'
-    '<li>Choose a scenario: Sweden, Austria or Finland.</li>'
-    '<li>Press <b>Run journey</b> and read the commercial outcome first; the step detail follows.</li></ol>'
-    '<p class="meta">Live calculation on synthetic data: the engine really runs, on fictional data. '
-    'Nothing is approved and no real customer or company data is used.</p></div>',
+    '(15 markets, 50 partners). All data is synthetic. The calculation really runs, on fictional data; nothing is '
+    'approved and the follow-up tasks are simulated.</p></div>',
     unsafe_allow_html=True)
 
 t_demo, t_ent, t_prod, t_strat, t_impact, t_assure, t_trace = st.tabs(
-    [GUIDED_TAB, "Enterprise", "Products", "Strategic track", "Business impact", "Assurance",
+    [GUIDED_TAB, "Company & connections", "The tools", "Market research", "Business impact", "Testing evidence",
      "Trace & export"], default=GUIDED_TAB)
 
 with t_ent:
@@ -181,8 +239,8 @@ with t_ent:
         st.markdown(f"- {line}")
     st.caption(o["note"] + (f" Source: `{o['source']['source_path']}` · {o['source']['source_branch']} "
                             f"(via Echo public edition, sha256 {o['source']['sha256'][:16]})" if o["source"] else ""))
-    st.markdown("#### How the products connect")
-    st.dataframe(pd.DataFrame([
+    st.markdown("#### How the tools connect")
+    for row in [
         {"link": "Chord → Tempo", "type": DISPLAY_INTEGRATION["runtime_same_process"],
          "what happens": "Chord's decision record (exact live Chord code, synthetic data) is passed in-process into Tempo's intake and ledger"},
         {"link": "Chord/Tempo → Harmony", "type": DISPLAY_INTEGRATION["curated_association"],
@@ -193,7 +251,9 @@ with t_ent:
          "what happens": "Read-only metrics from the hash-verified public evidence file (historical results)"},
         {"link": "Overture", "type": DISPLAY_INTEGRATION["separate_track"],
          "what happens": "Strategic research on markets outside the current footprint; not fed into Chord"},
-    ]), hide_index=True, use_container_width=True)
+    ]:
+        st.markdown(f'<div class="iel-conn"><b>{row["link"]}</b> · <span>{row["type"]}</span>'
+                    f'<p>{row["what happens"]}</p></div>', unsafe_allow_html=True)
 
 with t_prod:
     cards = product_cards()
@@ -201,21 +261,23 @@ with t_prod:
         cols = st.columns(3)
         for col, c in zip(cols, row):
             with col.container(border=True):
-                st.markdown(f"### {c['name'].lower()}<span style='color:#a67a37'>.</span>", unsafe_allow_html=True)
+                st.markdown(f"### {FUNCTION_NAMES.get(c['name'], c['name'])}")
+                st.caption(c["name"])
                 st.markdown(f"**{c['tagline']}**  \n{c['status']}")
                 st.caption(f"Evidence: {c['evidence']}")
                 if c["url"]:
-                    st.markdown(f"[Open {c['name']} ↗]({c['url']})")
-    st.markdown("**Supporting capabilities:** "
-                + " · ".join(f"[{n} ↗]({links[k]})" for k, n in (("impact", "Business-impact simulator"),
-                                                                ("retrieval", "Retrieval Lab"), ("skills", "Skills library"))
+                    st.markdown(f"[Open {FUNCTION_NAMES.get(c['name'], c['name'])} ↗]({c['url']})")
+    st.markdown("**More tools:** "
+                + " · ".join(f"[{n} ↗]({links[k]})" for k, n in (("impact", "Business Impact Simulator"),
+                                                                ("retrieval", "Knowledge Retrieval Lab"), ("skills", "AI Skills Library"))
                              if k in links))
 
 with t_demo:
-    st.markdown("Pick a quote. Chord prices it and names the human reviewer, Tempo receives exactly the record Chord "
-                "produced, and the remaining products add accountability, knowledge and assurance. Badges show what "
-                "is actually connected.")
-    key = st.radio("Scenario", list(SCENARIOS), format_func=lambda k: SCENARIOS[k]["label"], horizontal=True)
+    st.markdown("Choose an example. Commercial Decision Support (Chord) prices the request and names the person who "
+                "must review it; Workflow & Follow-up (Tempo) receives exactly that decision and creates simulated "
+                "tasks. The other tools add responsibility, sources and test evidence. Badges show what is actually "
+                "connected.")
+    key = st.radio("Example", list(SCENARIOS), format_func=scenario_name, horizontal=True)
     c1, c2 = st.columns([1, 1])
     if c1.button("▶ Run journey", type="primary"):
         st.session_state.last = (key, cc.run_commercial(key))
@@ -225,9 +287,9 @@ with t_demo:
         st.rerun()
     if "last" in st.session_state:
         k, steps = st.session_state.last
-        st.markdown(f"#### {SCENARIOS[k]['label']}")
+        st.markdown(f"#### {scenario_name(k)}")
         show_outcome(steps)
-        st.markdown("##### How each product contributed")
+        st.markdown("##### Details: how each tool contributed")
         for i, s in enumerate(steps, 1):
             show_step(i, s)
         st.info("Human authority: no step approves the quote. The review (or remediation) is done by a person; "
