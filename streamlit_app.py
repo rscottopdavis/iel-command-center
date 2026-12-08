@@ -205,13 +205,17 @@ def show_step(i: int, s) -> None:
 st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE LAB · GUIDED BUSINESS EXAMPLE<br>'
             '<small>Enterprise Command Center. One fictional company, Common Chord Global. Synthetic data. '
             'People decide.</small><br><span class="iel-nav">'
-            f'<a href="{LAB_OVERVIEW}" target="_top">← Lab overview</a> · '
-            '<a href="https://scottdavis.de/iel-portfolio/" target="_top">All tools and case studies</a> · '
+            '<a href="https://scottdavis.de/iel-portfolio/" target="_top">← Back to Lab portfolio</a> · '
+            f'<a href="{LAB_OVERVIEW}" target="_top">Lab overview</a> · '
             '<a href="https://scottdavis.de/" target="_top">Scott Davis</a></span></div>',
             unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="iel-start"><h3>A guided business example: one customer request, from price to the person who decides</h3>'
+    '<div class="iel-start"><p class="meta"><b>Supporting demonstration.</b> Start with '
+    '<a href="https://iel-chord.streamlit.app/" target="_top">Commercial Decision Support (Chord)</a>: it prices the '
+    'request, and its <i>Who reviews this working quote?</i> panel names the reviewer. This page shows the quote '
+    'handoff that follows.</p>'
+    '<h3>A guided business example: one customer request, from price to the person who decides</h3>'
     '<p><b>What this helps you do:</b> see, in about three minutes, how one request moves from a price to the person '
     'who must review it and the follow-up tasks, and which parts of the lab take part.</p>'
     '<dl><dt>Situation</dt><dd>Imagine a customer wants to buy recurring services in another country. We need a '
