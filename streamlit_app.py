@@ -301,7 +301,10 @@ with t_demo:
         st.rerun()
     if "last" in st.session_state:
         k, steps = st.session_state.last
-        st.markdown(f"#### {scenario_name(k)}")
+        if key != k:
+            st.info(f"You selected {scenario_name(key)}. Press Run journey to calculate that example. "
+                    f"The result below is from your last run, {scenario_name(k)}.")
+        st.markdown(f"#### Result for {scenario_name(k)}")
         show_outcome(steps)
         st.markdown("##### Details: how each tool contributed")
         for i, s in enumerate(steps, 1):
