@@ -59,6 +59,7 @@ def product_name(brand: str) -> str:
 
 st.set_page_config(page_title="Guided Business Example · The Intelligent Enterprise Lab", page_icon="🎼", layout="wide")
 st.markdown("""<style>
+[data-testid="stCaptionContainer"]{color:#5C6A6A;opacity:1}  /* captions at 5:1 contrast (WCAG AA) */
 .iel-head{background:#142d30;color:#f5f1e8;padding:22px 26px;border-radius:6px;margin-bottom:14px}
 .iel-head b{color:#d8b77a}.iel-head small{color:#c9d8d4}
 .iel-nav{display:inline-block;margin-top:8px;font-size:.85rem}.iel-nav a{color:#f5f1e8;text-underline-offset:3px}
