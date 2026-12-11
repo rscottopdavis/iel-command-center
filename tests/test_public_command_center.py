@@ -166,3 +166,24 @@ def test_two_visitors_are_isolated():
     b.run()
     assert b.session_state["cc"].trace.journeys == [] and len(b.session_state["cc"].ledger.tasks) == 0
     assert a.session_state["cc"] is not b.session_state["cc"]
+
+
+def test_executive_queue_compare_and_reset():
+    from streamlit.testing.v1 import AppTest
+    app = AppTest.from_file(str(PKG / "streamlit_app.py"), default_timeout=90).run()
+    assert not app.exception
+    next(b for b in app.button if b.label == "Compare all three requests").click().run()
+    assert not app.exception
+    assert set(app.session_state["executive_results"]) == {"sweden", "austria", "finland"}
+    assert len(app.session_state["cc"].ledger.tasks) == 7
+    assert any("Delivery obstacles" == m.label and m.value == "1" for m in app.metric)
+    assert any("Commercial exceptions" == m.label and m.value == "1" for m in app.metric)
+    next(b for b in app.button if b.label == "Compare all three requests").click().run()
+    assert not app.exception and len(app.session_state["cc"].ledger.tasks) == 7
+    next(s for s in app.selectbox if s.label == "Request to inspect").set_value("finland").run()
+    assert not app.exception
+    assert any("No quote was produced" in m.value for m in app.markdown)
+    next(b for b in app.button if b.label == "↺ Reset demo").click().run()
+    assert not app.exception
+    assert not app.session_state["executive_results"]
+    assert len(app.session_state["cc"].ledger.tasks) == 0
