@@ -129,7 +129,12 @@ def show_outcome(steps) -> None:
         st.error("Chord was not available, so there is no commercial outcome to summarise.")
         return
     d = ch.data
-    found, why, nxt = plain_outcome(d, [t for t in te.data["tasks"] if t["status"] == "open"] if te else [])
+    if not te or te.data.get("intake") != "accepted":
+        st.warning("The commercial calculation is available, but the workflow was unavailable or refused. "
+                   "No next owner has been established by Tempo.")
+    found, why, nxt = plain_outcome(d, [t for t in te.data["tasks"] if t["status"] == "open"] if te and te.data.get("intake") == "accepted" else [])
+    if not te or te.data.get("intake") != "accepted":
+        nxt = "Inspect the workflow issue before assigning any action. Nothing is sent or approved."
     cols = st.columns(3)
     for col, (head, body) in zip(cols, (("What the system found", found), ("Why it matters", why),
                                         ("What a person does next", nxt))):
@@ -339,9 +344,12 @@ with t_demo:
         st.markdown(f"#### Result for {scenario_name(detail)}")
         show_outcome(steps)
         st.markdown("##### What each tool contributed")
-        for i, step in enumerate(steps, 1):
-            with st.expander(f"{product_name(step.product)} — {step.title}", expanded=False):
-                show_step(i, step)
+        contribution = st.selectbox("Inspect a contribution", [-1] + list(range(len(steps))),
+                                    format_func=lambda i: "Choose a tool…" if i == -1 else
+                                    f"{product_name(steps[i].product)} — {steps[i].title}",
+                                    key=f"contribution-{detail}")
+        if contribution >= 0:
+            show_step(contribution + 1, steps[contribution])
         st.info("Human authority: no step approves the quote. Follow-up tasks are simulated. "
                 "The detailed evidence and trace remain available in the other tabs.")
     st.caption(f"Journeys run in your session: {cc.trace.journeys or 'none'} · Tempo tasks in your ledger: "
