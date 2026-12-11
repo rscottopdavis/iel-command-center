@@ -113,7 +113,7 @@ def plain_outcome(d: dict, open_tasks: list) -> tuple[str, str, str]:
                  f"this quote to {d['required_review'] or 'a human reviewer'}.")
         why = ("The margin is lower than a standard quote allows, so Finance looks at it before anything is offered."
                if d["required_review"] == "Finance review" else
-               "Partner and margin need no exception, so the usual Sales check is enough before anything is offered."
+               "Policy routes this quote to Sales review before anything is offered; this does not establish that the margin meets the target."
                if d["required_review"] == "Sales review" else
                "A person has to review the quote before anything is offered.")
     nxt = ("; ".join(f"{t['owner']}: {task_label(t['action']).lower()}" for t in open_tasks)
@@ -211,36 +211,15 @@ st.markdown('<div class="iel-head"><b>IEL.</b> &nbsp; THE INTELLIGENT ENTERPRISE
             unsafe_allow_html=True)
 
 st.markdown(
-    '<div class="iel-start"><p class="meta"><b>Supporting demonstration.</b> Start with '
-    '<a href="https://iel-chord.streamlit.app/" target="_top">Commercial Decision Support (Chord)</a>: it prices the '
-    'request, and its <i>Who reviews this working quote?</i> panel names the reviewer. This page shows the quote '
-    'handoff that follows.</p>'
-    '<h3>A guided business example: one customer request, from price to the person who decides</h3>'
-    '<p><b>What this helps you do:</b> see, in about three minutes, how one request moves from a price to the person '
-    'who must review it and the follow-up tasks, and which parts of the lab take part.</p>'
-    '<dl><dt>Situation</dt><dd>Imagine a customer wants to buy recurring services in another country. We need a '
-    'suitable local partner, a price that makes business sense and a clear person responsible for reviewing the '
-    'decision.</dd>'
-    '<dt>Before</dt><dd>A salesperson searches documents, asks several teams and manually checks costs; information '
-    'can be incomplete or inconsistent.</dd>'
-    '<dt>What you can try</dt><dd><ol><li>Choose one of three examples below.</li>'
-    '<li>Press <b>Run journey</b>.</li>'
-    '<li>Read the outcome first: what the system found, why it matters and what a person does next. '
-    'The detail follows.</li></ol></dd></dl>'
-    '<p class="meta"><b>Two terms.</b> <i>Margin</i> is the percentage of revenue left after the direct costs '
-    'included in this model. An <i>unsuitable partner</i> means: do not quote yet.</p>'
-    '<p class="meta"><b>Try this example (tested):</b> choose <i>Standard request — Sweden</i> and press '
-    '<b>Run journey</b>. Expected: partner P030, margin 32.0000%, Sales review, and two simulated Sales tasks. '
-    'Press <b>Run journey</b> again: the repeat is recognised and no new tasks are created. '
-    '<b>↺ Reset demo</b> starts over.</p>'
-    '<p class="meta"><b>What this cannot tell you:</b> only the step from Commercial Decision Support to Workflow '
-    '&amp; Follow-up is a live calculation; the other links are a hand-maintained mapping, a fixed snapshot search '
-    'or a read of recorded evidence, as listed under <i>How the tools connect</i> in the <b>Company &amp; connections</b> tab. It shows how a decision could be '
-    'organised, not how a real company performs, and it approves nothing.</p>'
-    '<p class="meta"><b>The company:</b> Common Chord Global, a fictional Berlin-based B2B services firm '
-    '(15 markets, 50 partners). All data is synthetic. The calculation really runs, on fictional data; nothing is '
-    'approved and the follow-up tasks are simulated.</p></div>',
-    unsafe_allow_html=True)
+    '<div class="iel-start"><h3>Executive workspace: from customer request to accountable action</h3>'
+    '<p>Imagine you lead commercial operations at Common Chord Global. Three fictional customer requests '
+    'need different decisions. Find which needs attention, who owns the next action and what evidence supports it.</p>'
+    '<ol><li>Run one request or build a three-request comparison.</li>'
+    '<li>Review the decision queue and choose a request to investigate.</li>'
+    '<li>Inspect the calculation, simulated tasks, policy sources and recorded AI testing evidence.</li></ol>'
+    '<p class="meta">Synthetic scenarios, not a live company dashboard. Chord calculates and passes its record '
+    'to Tempo in this process. Other tools supply a proposed ownership mapping, fixed knowledge or historical '
+    'evidence. Nothing is approved or sent.</p></div>', unsafe_allow_html=True)
 
 t_demo, t_ent, t_prod, t_strat, t_impact, t_assure, t_trace = st.tabs(
     [GUIDED_TAB, "Company & connections", "The tools", "Market research", "Business impact", "Testing evidence",
@@ -286,34 +265,88 @@ with t_prod:
                                                                 ("retrieval", "Knowledge Retrieval Lab"), ("skills", "AI Skills Library"))
                              if k in links))
 
+def decision_queue(results: dict) -> list[dict]:
+    """Presentation only: one latest result per scenario, never an aggregate margin or a real pipeline."""
+    rows = []
+    for key, steps in results.items():
+        ch = next((x for x in steps if x.product == "Chord" and x.status == "ok"), None)
+        te = next((x for x in steps if x.product == "Tempo" and x.status == "ok"), None)
+        d = ch.data if ch else {}
+        tasks = te.data["tasks"] if te and te.data.get("intake") == "accepted" else []
+        if not ch or not te or te.data.get("intake") != "accepted":
+            priority, attention = 0, "Check unavailable or refused workflow"
+        elif d["status"] == "blocked":
+            priority, attention = 1, "Resolve delivery obstacle"
+        elif d["required_review"] != "Sales review":
+            priority, attention = 2, "Review commercial exception"
+        else:
+            priority, attention = 3, "Routine review"
+        next_tasks = [t for t in tasks if t["status"] == "open" and
+                      t["action"] != "hold_customer_communication"]
+        rows.append({"key": key, "priority": priority, "Request": scenario_name(key),
+                     "Attention": attention, "Margin": f"{d['margin_pct_display']}%" if d.get("margin_pct_display") else "—",
+                     "Next owner": ", ".join(dict.fromkeys(t["owner"] for t in next_tasks)) or "Not established",
+                     "Next action": "; ".join(task_label(t["action"]) for t in next_tasks) or "Inspect record",
+                     "Tasks": len(tasks)})
+    return sorted(rows, key=lambda row: row["priority"])
+
+
 with t_demo:
-    st.markdown("Choose an example. Commercial Decision Support (Chord) prices the request and names the person who "
-                "must review it; Workflow & Follow-up (Tempo) receives exactly that decision and creates simulated "
-                "tasks. The other tools add responsibility, sources and test evidence. Badges show what is actually "
-                "connected.")
-    key = st.radio("Example", list(SCENARIOS), format_func=scenario_name, horizontal=True)
-    c1, c2 = st.columns([1, 1])
+    st.subheader("1. Build your decision queue")
+    st.caption("Run the scenarios to populate this session's queue. No live company records are used.")
+    key = st.radio("Customer request", list(SCENARIOS), format_func=scenario_name, horizontal=True)
+    results = st.session_state.setdefault("executive_results", {})
+    c1, c2, c3 = st.columns(3)
     if c1.button("▶ Run journey", type="primary"):
-        st.session_state.last = (key, cc.run_commercial(key))
-    if c2.button("↺ Reset demo"):
+        results[key] = cc.run_commercial(key)
+        st.session_state.last = (key, results[key])
+        st.session_state.pop("executive_detail", None)
+    if c2.button("Compare all three requests"):
+        for k in SCENARIOS:
+            results[k] = cc.run_commercial(k)
+        st.session_state.last = (key, results[key])
+        st.session_state.pop("executive_detail", None)
+    if c3.button("↺ Reset demo"):
         cc.reset()
-        st.session_state.pop("last", None)
+        for state_key in ("last", "executive_results", "executive_detail", "strat"):
+            st.session_state.pop(state_key, None)
         st.rerun()
-    if "last" in st.session_state:
-        k, steps = st.session_state.last
-        if key != k:
-            st.info(f"You selected {scenario_name(key)}. Press Run journey to calculate that example. "
-                    f"The result below is from your last run, {scenario_name(k)}.")
-        st.markdown(f"#### Result for {scenario_name(k)}")
+    if not results:
+        st.info("Start with one request, or compare all three to see how competing operational priorities differ.")
+    else:
+        rows = decision_queue(results)
+        st.subheader("2. What needs your attention?")
+        c = st.columns(3)
+        c[0].metric("Requests evaluated", len(rows))
+        c[1].metric("Delivery obstacles", sum(row["priority"] == 1 for row in rows))
+        c[2].metric("Commercial exceptions", sum(row["priority"] == 2 for row in rows))
+        if any(row["priority"] == 0 for row in rows):
+            st.warning("One or more workflows were unavailable or refused. Do not treat these as completed.")
+        st.caption("Display order: unavailable workflows, blocked delivery, commercial exceptions, routine review. "
+                   "This is a demo triage convention, not a company policy or an AI recommendation.")
+        for row in rows:
+            with st.container(border=True):
+                st.markdown(f"**{row['Request']} · {row['Attention']}**")
+                st.write(f"Margin: {row['Margin']} · Next owner: {row['Next owner']}")
+                st.write(f"Next action: {row['Next action']}")
+                st.caption(f"{row['Tasks']} simulated tasks; no customer commitment.")
+        st.subheader("3. Investigate a request")
+        options = [row["key"] for row in rows]
+        preferred = st.session_state.get("last", (options[0], None))[0]
+        detail = st.selectbox("Request to inspect", options, index=options.index(preferred) if preferred in options else 0,
+                              format_func=scenario_name, key="executive_detail")
+        steps = results[detail]
+        st.markdown(f"#### Result for {scenario_name(detail)}")
         show_outcome(steps)
-        st.markdown("##### Details: how each tool contributed")
-        for i, s in enumerate(steps, 1):
-            show_step(i, s)
-        st.info("Human authority: no step approves the quote. The review (or remediation) is done by a person; "
-                "Tempo keeps a hold on customer commitment until then. Run the same scenario again to see duplicate "
-                "handling.")
+        st.markdown("##### What each tool contributed")
+        for i, step in enumerate(steps, 1):
+            with st.expander(f"{product_name(step.product)} — {step.title}", expanded=False):
+                show_step(i, step)
+        st.info("Human authority: no step approves the quote. Follow-up tasks are simulated. "
+                "The detailed evidence and trace remain available in the other tabs.")
     st.caption(f"Journeys run in your session: {cc.trace.journeys or 'none'} · Tempo tasks in your ledger: "
                f"{len(cc.ledger.tasks) if cc.ledger else 'Tempo unavailable'}")
+
 
 with t_strat:
     if st.button("Load strategic expansion track"):
@@ -358,6 +391,8 @@ with t_trace:
         cc.reset()
         st.session_state.pop("last", None)
         st.session_state.pop("strat", None)
+        st.session_state.pop("executive_results", None)
+        st.session_state.pop("executive_detail", None)
         st.rerun()
     with st.expander("Preview JSON"):
         st.code(cc.trace.export_json()[:8000], language="json")
